@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Certification Roadmap for Graduating Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --page: #f3f5fa;
+    --soft: #f6f7fb;
+    --line: #e3e6eb;
+    --text: #1a1d23;
+    --muted: #6b7280;
+    --accent: #3b5bdb;
+    --accent-soft: #edf1ff;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { padding: 0 3rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; cursor: pointer; }
+
+  .hero { background: linear-gradient(120deg, #e8edff 0%, #f1e9ff 55%, #e3f6f3 100%); border-bottom: 1px solid var(--line); }
+  header { padding: 3rem 0 2.5rem; }
+  header .sub { margin: 0.6rem 0 0; color: #4b5563; max-width: 60rem; }
+  header .date { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  header h1 { margin: 0; font-size: 2.2rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+
+  .label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+
+  /* Track picker */
+  .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2.75rem; }
+  .track { position: relative; padding-left: 2.6rem !important; text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; color: var(--text); transition: border-color 0.15s, background 0.15s; }
+  .track:hover { border-color: var(--accent); }
+  .track::before { content: ""; position: absolute; left: 1.1rem; top: 50%; width: 0.75rem; height: 0.75rem; margin-top: -0.375rem; border-radius: 50%; background: var(--c); }
+  .track .n { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+  .track .t { font-weight: 600; font-size: 1rem; }
+  .track.active { border-color: var(--c); background: var(--accent-soft); }
+  .track.active .n { color: var(--accent); }
+
+  /* Stepper */
+  .steps { display: flex; align-items: center; margin-bottom: 2.25rem; }
+  .step { display: flex; align-items: center; gap: 0.7rem; background: none; border: 0; padding: 0; color: var(--muted); text-align: left; }
+  .step .c { width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 600; background: var(--bg); transition: all 0.15s; }
+  .step .s { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+  .step .m { font-size: 0.8rem; }
+  .step.active { color: var(--text); }
+  .step.active .c { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step.done .c { border-color: var(--accent); color: var(--accent); }
+  .bar { flex: 1; height: 2px; background: var(--line); margin: 0 1.25rem; }
+  .bar.done { background: var(--accent); }
+
+  .stage-intro { color: var(--muted); margin: 0 0 1.5rem; }
+  .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .cert { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.35rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .cert h3 { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--muted); }
+  .cost { font-weight: 600; color: var(--text); }
+  .td { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.04em; padding: 0.1rem 0.45rem; border-radius: 4px; }
+  .cert .note { font-size: 0.86rem; color: var(--muted); margin: 0; }
+  .cert details { font-size: 0.86rem; border-top: 1px solid var(--line); padding-top: 0.55rem; margin-top: 0.15rem; }
+  .cert summary { color: var(--accent); font-weight: 500; cursor: pointer; list-style: none; }
+  .cert summary::-webkit-details-marker { display: none; }
+  .cert summary::before { content: "+ "; }
+  .cert details[open] summary::before { content: "\2212  "; }
+  .cert details ul { margin: 0.45rem 0 0; padding-left: 1.1rem; color: var(--text); }
+  .optional { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+
+  .nav-btns { display: flex; justify-content: space-between; margin-top: 2rem; }
+  .btn { border: 1.5px solid var(--line); background: var(--bg); color: var(--text); padding: 0.6rem 1.3rem; border-radius: 999px; font-weight: 500; font-size: 0.92rem; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { color: #fff; opacity: 0.92; }
+  .btn[hidden] { display: inline-block; visibility: hidden; }
+  .legend { font-size: 0.84rem; color: var(--muted); margin-top: 1.25rem; }
+
+  .block { margin-bottom: 1.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 1.75rem 2rem; box-shadow: 0 2px 10px rgba(30, 40, 80, 0.04); border-top: 4px solid var(--accent); }
+  .bh { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 1.1rem; }
+  .bh .k { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+  .bh h2 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+  .roles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+  .role { background: var(--accent-soft); border-radius: var(--radius); padding: 0.9rem 1.1rem; }
+  .role .r { font-weight: 600; font-size: 0.97rem; }
+  .role .at { font-size: 0.82rem; color: var(--accent); font-weight: 500; margin: 0.1rem 0 0.35rem; }
+  .role .d { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  .role .asks { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.6rem; }
+  .role .asks span { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; font-size: 0.74rem; font-weight: 500; padding: 0.05rem 0.45rem; }
+  .houses-label { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .houses { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .house { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.88rem; font-weight: 500; }
+  .small { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
+  .courses { border-top: 1px solid var(--line); }
+  .course { display: grid; grid-template-columns: 7rem 1fr auto; gap: 1rem; align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+  .course .stg { font-size: 0.8rem; color: var(--muted); }
+  .course .cn { font-weight: 500; }
+  .course .cf { font-size: 0.84rem; color: var(--muted); }
+  .course .cc { font-weight: 600; white-space: nowrap; }
+
+  /* More information */
+  .more { margin-top: 2rem; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 0 2rem; }
+  .acc:last-child { border-bottom: 0; }
+  .acc { border-bottom: 1px solid var(--line); }
+  .acc > summary { list-style: none; cursor: pointer; padding: 1.2rem 0; font-weight: 600; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+  .acc > summary::-webkit-details-marker { display: none; }
+  .acc > summary::after { content: "+"; font-size: 1.3rem; color: var(--muted); font-weight: 400; }
+  .acc[open] > summary::after { content: "\2212"; }
+  .acc .body { padding: 0 0 1.5rem; max-width: 80rem; font-size: 0.94rem; }
+  .acc .body p { margin: 0 0 0.85rem; }
+  .acc .body ul { margin: 0 0 0.85rem; padding-left: 1.2rem; }
+  .acc .body li { margin-bottom: 0.4rem; }
+  .acc h4 { margin: 1rem 0 0.3rem; font-size: 0.95rem; }
+  .acc h4:first-child { margin-top: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .links a { border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.95rem; font-size: 0.86rem; color: var(--text); }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 1.25rem; }
+    header h1 { font-size: 1.75rem; }
+    .tracks, .roles-grid { grid-template-columns: 1fr 1fr; }
+    .block { padding: 1.25rem; }
+    .step .txt { display: none; }
+    .course { grid-template-columns: 1fr auto; }
+    .course .stg { grid-column: 1 / -1; }
+    .bar { margin: 0 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<header>
+  <div class="date">Updated November 28, 2026</div>
+  <h1>Professional Certification Roadmap for Graduating Students</h1>
+  <p class="sub">Career roles in Pakistan, the certifications that support them, and the courses that prepare for them.</p>
+</header>
+</div></div>
+
+<div class="wrap" style="padding-top:2.5rem">
+
+<div class="label">Choose a track</div>
+<div class="tracks" id="tracks"></div>
+
+<div class="block">
+  <div class="bh"><span class="k">01</span><h2>Career roles in Pakistan</h2></div>
+  <p class="stage-intro">Entry-level roles from recent job posts. Certification tags show what the job post asked for.</p>
+  <div class="roles-grid" id="roles"></div>
+  <div class="houses-label">Pakistani companies hiring in this area</div>
+  <div class="houses" id="houses"></div>
+  <div class="small">Roles, requirements and certifications are taken from job posts by these companies on Indeed, Glassdoor, Bayt and company career pages in 2026. Check each careers page for current openings.</div>
+</div>
+
+<div class="block">
+  <div class="bh"><span class="k">02</span><h2>Certifications</h2></div>
+  <div class="steps" id="steps"></div>
+  <p class="stage-intro" id="intro"></p>
+  <div class="certs" id="certs"></div>
+  <div class="optional" id="extra"></div>
+  <div class="legend"><span class="td">TD</span> on the Tech Destination reimbursement list (up to PKR 70,000 after passing)</div>
+  <div class="nav-btns">
+    <button class="btn" id="prev" type="button">Previous stage</button>
+    <button class="btn primary" id="next" type="button">Next stage</button>
+  </div>
+</div>
+
+<div class="block">
+  <div class="bh"><span class="k">03</span><h2>Courses</h2></div>
+  <div class="courses" id="courses"></div>
+</div>
+
+<div class="more">
+  <details class="acc">
+    <summary>How to use this roadmap</summary>
+    <div class="body">
+      <p>Each student selects one primary track and at most one supporting credential from a second track. Each certification is paired with one public project, such as a GitHub repository or a deployed demo, so that employers see applied skill alongside the credential.</p>
+      <p>Prices are standard US exam fees as listed on vendor pages in November 2026. Regional pricing, taxes and promotions change the final amount, so students confirm the fee on the vendor page before registering.</p>
+    </div>
+  </details>
+  <details class="acc">
+    <summary>Funding and free routes</summary>
+    <div class="body">
+      <h4>Tech Destination International Certification Program (Pakistan Software Export Board)</h4>
+      <p>Reimbursement of up to PKR 70,000 after passing; 31 approved certifications across cloud, cybersecurity, data and AI, networking, DevOps, project management and databases. Apply on the portal before booking the exam, keep the payment receipt and the pass result, then claim the reimbursement. The PKR 70,000 cap may not cover the full fee of higher-priced exams such as CompTIA Security+ or the Certified Kubernetes Administrator (CKA). The page does not publish detailed eligibility criteria; certification queries go to 051-9211094.</p>
+      <h4>NVIDIA Developer Program</h4>
+      <p>One complimentary self-paced Deep Learning Institute (DLI) course on joining, plus several free courses. Join with the university email address and use the free course in Stage 1.</p>
+      <h4>NVIDIA DLI Teaching Kit Program (faculty)</h4>
+      <p>Qualified educators receive codes for free self-paced DLI courses for their students, worth up to $90 per course per student. The department applies and distributes codes to the graduating batch.</p>
+      <h4>Oracle University</h4>
+      <p>All Foundations-level courses and exams are free; the OCI Architect Associate course and exam are also free.</p>
+      <h4>AWS Skill Builder, Microsoft Learn, Google Cloud Skills</h4>
+      <p>Free official learning paths for their exams; use them as the primary preparation material before paying for any exam.</p>
+      <h4>ISC2 Certified in Cybersecurity</h4>
+      <p>The One Million Certified in Cybersecurity program, which offered a free exam, closed to new enrollments on May 20, 2026. Students who already hold an unexpired code can sit the exam until December 31, 2026.</p>
+    </div>
+  </details>
+  <details class="acc">
+    <summary>Certifications after work experience</summary>
+    <div class="body">
+      <p>These credentials assume professional experience. Students plan for them after the first year of employment rather than at graduation.</p>
+      <ul>
+        <li>Project Management Professional (PMP): requires documented project management experience <span class="td">TD</span></li>
+        <li>CISSP; CISM: require several years of security work experience <span class="td">TD</span></li>
+        <li>Offensive Security Certified Professional (OSCP): advanced hands-on penetration testing exam <span class="td">TD</span></li>
+        <li>Cisco Certified Network Professional (CCNP): builds on CCNA and field experience <span class="td">TD</span></li>
+        <li>Azure Solutions Architect Expert; Google Professional Cloud Architect; AWS DevOps Engineer &ndash; Professional; Azure DevOps Engineer Expert; Google Professional DevOps Engineer: professional or expert level <span class="td">TD</span></li>
+        <li>NVIDIA Professional AI Infrastructure, AI Operations and AI Networking: $400 to $500; aimed at data center practitioners</li>
+      </ul>
+    </div>
+  </details>
+  <details class="acc">
+    <summary>Notes on the source links</summary>
+    <div class="body">
+      <ul>
+        <li><strong>NVIDIA DLI links (S-AC-14 and C-FX-17):</strong> both pages list past six-session public workshops (September 2023, $200). The roadmap uses the current self-paced courses in the same areas: accelerated computing (CUDA) and generative and agentic AI.</li>
+        <li><strong>NVIDIA Academy course link:</strong> the page loads no course details. NVIDIA Academy covers AI infrastructure training, so the roadmap places its AI Infrastructure and Operations Fundamentals course and the NCA-AIIO exam in the Cloud and DevOps track.</li>
+        <li><strong>Exams retired or replaced by Microsoft:</strong> Azure Data Scientist Associate (DP-100) retired on June 1, 2026 and is replaced by MLOps Engineer Associate (AI-300); Azure Developer Associate (AZ-204) retired on July 31, 2026 and is replaced by AI-200. Students confirm with Tech Destination that the replacement exam is eligible for reimbursement.</li>
+        <li><strong>Availability to confirm:</strong> Cloudera Certified Associate (CCA) Data Analyst and Docker Certified Associate on the Tech Destination list.</li>
+      </ul>
+    </div>
+  </details>
+  <details class="acc">
+    <summary>Links</summary>
+    <div class="body links">
+      <a href="https://skills.techdestination.com/">Tech Destination Skills Program</a>
+      <a href="https://www.nvidia.com/en-us/training/academy/">NVIDIA Academy</a>
+      <a href="https://www.nvidia.com/en-us/training/online">NVIDIA Self-Paced Training</a>
+      <a href="https://www.nvidia.com/certification">NVIDIA Certification</a>
+      <a href="https://developer.nvidia.com/teaching-kits/">NVIDIA DLI Teaching Kit Program</a>
+      <a href="https://blogs.oracle.com/oracleuniversity/oci-certification-learning-paths-and-exams-2026-updates-now-available">Oracle University certifications</a>
+      <a href="https://aws.amazon.com/certification/certified-ai-practitioner">AWS Certified AI Practitioner</a>
+      <a href="https://cloud.google.com/learn/certification/cloud-engineer">Google Associate Cloud Engineer</a>
+      <a href="https://training.linuxfoundation.org/training/certified-kubernetes-administrator-cka/">Linux Foundation CKA</a>
+      <a href="https://developer.hashicorp.com/certifications/terraform-associate">HashiCorp Terraform Associate</a>
+      <a href="https://www.scrum.org/assessments/professional-scrum-master-i-certification">Scrum.org PSM I</a>
+      <a href="https://www.isc2.org/1MCC">ISC2 Certified in Cybersecurity</a>
+    </div>
+  </details>
+</div>
+
+<footer>Exam fees and programs change; confirm details on each vendor page before registering.</footer>
+
+</div>
+
+<script>
+  const tracks = [
+    {
+      t: "AI and Generative AI", color: "#3b5bdb", soft: "#edf1ff",
+      roles: [
+        { r: "Trainee / Associate ML Engineer", at: "Folio3, ImagineArt, Avanceon, HBL (Tech Trainee - AI)", d: "Python, PyTorch, CNNs and RNNs, computer vision, backend APIs for model inference, deployment on AWS, Azure or Google Cloud" },
+        { r: "Associate AI Engineer", at: "CodeNinja, Contour Software", d: "Building AI features under mentorship of senior engineers" },
+        { r: "Associate MLOps Engineer", at: "ImagineArt", d: "Deploying, scaling and monitoring models in production" },
+        { r: "AI Automation Engineer", at: "10Pearls", d: "AI agents and workflow automation, including the Microsoft ecosystem" }
+      ],
+      houses: ["Arbisoft", "10Pearls", "Folio3", "CodeNinja", "ImagineArt", "Contour Software", "Systems Limited"],
+      stages: [
+        [
+          { n: "OCI AI Foundations Associate", p: "Oracle", c: "Free" },
+          { n: "Agentic AI Foundations Associate", p: "Oracle", c: "Free" },
+          { n: "AWS Certified AI Practitioner (AIF-C01)", p: "AWS", c: "$100" },
+          { n: "Azure AI Fundamentals (AI-901)", p: "Microsoft", c: "Regional pricing", note: "Replaced AI-900 on June 30, 2026" }
+        ],
+        [
+          { n: "NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)", p: "NVIDIA", c: "$125", note: "1 hour; valid for two years" },
+          { n: "Azure AI Apps and Agents Developer Associate (AI-103)", p: "Microsoft", c: "Regional pricing", note: "Replaced AI-102" }
+        ],
+        [
+          { n: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI)", p: "NVIDIA", c: "$200", note: "NVIDIA lists 1 to 2 years of AI/ML experience; attempt after a production agent project" },
+          { n: "Google Professional Machine Learning Engineer", p: "Google Cloud", c: "Check vendor page", td: true }
+        ]
+      ],
+      courses: [
+        { s: 1, n: "Agentic AI Explained", p: "NVIDIA DLI · 1 hour", c: "Free" },
+        { s: 1, n: "Fundamentals of Deep Learning", p: "NVIDIA DLI · 8 hours", c: "$90" },
+        { s: 2, n: "Building RAG Agents with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCA-GENL", c: "$90" },
+        { s: 2, n: "Rapid Application Development with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCA-GENL", c: "$90" },
+        { s: 3, n: "Building Agentic AI Applications with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCP-AAI", c: "$90" },
+        { s: 3, n: "Evaluating RAG and Semantic Search Systems", p: "NVIDIA DLI · 3 hours · prepares for NCP-AAI", c: "$30" },
+        { s: 0, n: "Fundamentals of Accelerated Computing with CUDA Python / Modern CUDA C/C++", p: "NVIDIA DLI · 8 hours each · GPU specialization", c: "$90 each" }
+      ]
+    },
+    {
+      t: "Cloud and DevOps", color: "#0c8599", soft: "#e6f6f8",
+      roles: [
+        { r: "Associate DevOps Engineer", at: "Devsinc", d: "6 months to 1 year; CI/CD with GitHub Actions, Jenkins or GitLab CI; Terraform or CloudFormation; Git; basic AWS, Azure or GCP" },
+        { r: "Trainee / Junior DevOps Engineer", at: "RIKSOF, Big Byte Insights", d: "Supporting CI/CD in hybrid AWS and GCP environments alongside senior engineers" },
+        { r: "Cloud Engineer (Azure)", at: "Systems Limited", d: "Azure Kubernetes Service, Terraform, Azure DevOps, Linux and Windows administration", certs: [] },
+        { r: "DevOps and Cloud Support Engineer", at: "Eurus Technologies", d: "Level 1 operational support for AWS", certs: ["AWS or other cloud certification preferred"] }
+      ],
+      houses: ["Systems Limited", "Devsinc", "Emumba", "NorthBay", "Contour Software", "Xgrid", "VentureDive"],
+      stages: [
+        [
+          { n: "AWS Certified Cloud Practitioner (CLF-C02)", p: "AWS", c: "$100", td: true },
+          { n: "Azure Fundamentals (AZ-900)", p: "Microsoft", c: "Regional pricing", td: true },
+          { n: "OCI Foundations Associate; OCI Architect Associate", p: "Oracle", c: "Free" },
+          { n: "Kubernetes and Cloud Native Associate (KCNA)", p: "Linux Foundation", c: "$250" }
+        ],
+        [
+          { n: "AWS Certified Solutions Architect – Associate", p: "AWS", c: "$150", td: true },
+          { n: "Google Associate Cloud Engineer", p: "Google Cloud", c: "$125", td: true },
+          { n: "HashiCorp Certified: Terraform Associate (004)", p: "HashiCorp", c: "$70.50" },
+          { n: "NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)", p: "NVIDIA", c: "$125" }
+        ],
+        [
+          { n: "Certified Kubernetes Administrator (CKA)", p: "Linux Foundation", c: "$445", td: true, note: "Hands-on exam; promotions often reduce the fee" }
+        ]
+      ],
+      courses: [
+        { s: 1, n: "AWS Skill Builder, Microsoft Learn and Google Cloud Skills learning paths", p: "Official vendor training", c: "Free" },
+        { s: 1, n: "OCI Foundations and OCI Architect Associate learning paths", p: "Oracle University", c: "Free" },
+        { s: 2, n: "AI Infrastructure and Operations Fundamentals", p: "NVIDIA Academy · 7.5 hours · prepares for NCA-AIIO", c: "$50" }
+      ]
+    },
+    {
+      t: "Cybersecurity", color: "#c92a2a", soft: "#fdecec",
+      roles: [
+        { r: "SOC Analyst L1", at: "CureMD, Alykas", d: "Monitoring alerts in SIEM, EDR and XDR tools; first response to phishing and malware incidents", certs: ["CEH", "ISC2 CC", "CompTIA Security+"] },
+        { r: "Junior SOC Analyst", at: "Abacus Outsourcing", d: "Fresh graduates to 2 years; monitoring, threat identification and incident response", certs: ["CompTIA Security+", "CEH", "Cisco CyberOps Associate", "CySA+"] },
+        { r: "SOC Analyst / Security Engineer", at: "Ebryx", d: "Managed SOC services, malware research and security engineering" },
+        { r: "Cybersecurity Specialist", at: "HBL and other banks", d: "Security and privacy requirements for banking systems" }
+      ],
+      houses: ["Ebryx", "CureMD", "Abacus Outsourcing", "Alykas", "Trillium Information Security Systems", "1LINK", "HBL"],
+      stages: [
+        [
+          { n: "Certified in Cybersecurity (CC)", p: "ISC2", c: "Check vendor page", note: "Free route closed to new enrollments" },
+          { n: "CompTIA Network+", p: "CompTIA", c: "Check vendor page", td: true }
+        ],
+        [
+          { n: "CompTIA Security+", p: "CompTIA", c: "$404 to $439", td: true, note: "SY0-801 launched November 17, 2026; SY0-701 available until June 11, 2027" },
+          { n: "Kubernetes and Cloud Native Security Associate (KCSA)", p: "Linux Foundation", c: "$250" }
+        ],
+        [
+          { n: "Certified Ethical Hacker (CEH)", p: "EC-Council", c: "Check vendor page", td: true },
+          { n: "Cisco Certified Network Associate (CCNA)", p: "Cisco", c: "Check vendor page", td: true }
+        ]
+      ],
+      courses: [
+        { s: 1, n: "Official exam preparation material", p: "ISC2, CompTIA and Cisco learning portals", c: "Check vendor page" },
+        { s: 0, n: "Accelerated Professional Training short courses", p: "Tech Destination", c: "Check portal" }
+      ]
+    },
+    {
+      t: "Data and Software Engineering", color: "#2b8a3e", soft: "#eaf6ec",
+      roles: [
+        { r: "Associate Software Engineer (Python)", at: "Devsinc", d: "Python, OOP, Django, Flask or FastAPI, REST APIs" },
+        { r: "Data Engineer", at: "Devsinc", d: "Data pipelines on Databricks with Python, PySpark and SQL; AWS, Azure or GCP data services" },
+        { r: "Data Engineer / Consultant", at: "Systems Limited", d: "Data analytics and pipelines for enterprise clients" }
+      ],
+      houses: ["Devsinc", "Systems Limited", "Arbisoft", "10Pearls", "NetSol Technologies", "Techlogix", "VentureDive"],
+      stages: [
+        [
+          { n: "Oracle AI Database Foundations Associate", p: "Oracle", c: "Free" },
+          { n: "Oracle Database SQL Certified Associate", p: "Oracle", c: "Check vendor page", td: true },
+          { n: "Professional Scrum Master I (PSM I)", p: "Scrum.org", c: "$200", note: "Lifetime validity" }
+        ],
+        [
+          { n: "Databricks Certified Data Engineer Associate", p: "Databricks", c: "$200" },
+          { n: "Azure Databricks Data Engineer Associate (DP-750)", p: "Microsoft", c: "Regional pricing" },
+          { n: "MongoDB Certified DBA Associate", p: "MongoDB", c: "Check vendor page", td: true }
+        ],
+        [
+          { n: "Google Professional Data Engineer", p: "Google Cloud", c: "Check vendor page", td: true },
+          { n: "Certified Associate in Project Management (CAPM)", p: "PMI", c: "From $225" },
+          { n: "Certified ScrumMaster (CSM)", p: "Scrum Alliance", c: "Course-based", td: true }
+        ]
+      ],
+      courses: [
+        { s: 1, n: "Oracle AI Database Foundations learning path", p: "Oracle University", c: "Free" },
+        { s: 2, n: "Azure Databricks data engineering learning path", p: "Microsoft Learn", c: "Free" },
+        { s: 0, n: "Accelerated Professional Training short courses", p: "Tech Destination", c: "Check portal" }
+      ]
+    },
+    {
+      t: "Mobile App Development", color: "#d9480f", soft: "#fff1e8",
+      roles: [
+        { r: "Junior Flutter Developer", at: "Burgeon, Thingtrax, Symufolk", d: "Cross-platform apps in Flutter and Dart; Burgeon asks for at least 1 year of mobile experience" },
+        { r: "Junior Mobile App Developer (React Native / Flutter)", at: "Devronix Solutions", d: "Building and maintaining cross-platform apps with React Native and Flutter" },
+        { r: "Junior Android Kotlin Developer", at: "Funprime Technologies", d: "1 to 2 years building native Android apps in Kotlin" },
+        { r: "Android Developer (Intern)", at: "Innovagic Technologies", d: "Mobile and Flutter development alongside UI/UX teams" }
+      ],
+      houses: ["Burgeon", "Thingtrax", "Symufolk", "Devronix Solutions", "Funprime Technologies", "Innovagic Technologies", "APPINSNAP", "MeezoTech"],
+      stages: [
+        [
+          { n: "Meta Android Developer Professional Certificate", p: "Meta (Coursera)", c: "Coursera subscription", note: "12-course series; course-based certificate" },
+          { n: "Meta iOS Developer Professional Certificate", p: "Meta (Coursera)", c: "Coursera subscription", note: "Course-based certificate" }
+        ],
+        [
+          { n: "AWS Certified Developer – Associate (DVA-C03)", p: "AWS", c: "$150", note: "Backend services for mobile apps; DVA-C03 replaces DVA-C02 from December 1, 2026" }
+        ],
+        [
+          { n: "Oracle Certified Professional: Java SE Developer", p: "Oracle", c: "Check vendor page", note: "For native Android developers working in Java" }
+        ]
+      ],
+      courses: [
+        { s: 1, n: "Android Basics with Compose; Flutter codelabs", p: "Google Developers", c: "Free" },
+        { s: 1, n: "Meta Android and iOS Developer course series", p: "Coursera", c: "Subscription" },
+        { s: 2, n: "AWS Skill Builder developer learning path", p: "AWS", c: "Free" }
+      ],
+      extra: "Google retired the Associate Android Developer exam, so no vendor exam covers Flutter or Android directly. Mobile job posts in Pakistan ask for experience building and launching apps, so a portfolio of published apps on Google Play or the App Store matters alongside these certificates."
+    },
+    {
+      t: "Full Stack Development", color: "#7048e8", soft: "#f1edff",
+      roles: [
+        { r: "Associate Software Engineer (Open Stack)", at: "Devsinc", d: "Fresh graduates up to 6 months; OOP, data structures and algorithms, SQL and NoSQL databases" },
+        { r: "MERN Stack Intern / Junior MERN Developer", at: "Cyngro, Instechsol", d: "MongoDB, Express.js, React and Node.js; final-year students and fresh graduates" },
+        { r: "Full Stack Developer (MERN)", at: "Innovent, Technisia, Strugbits, Avanza Solutions", d: "Developing and maintaining web applications across front end and back end" },
+        { r: "Full Stack AI Development Intern", at: "Syntax", d: "Interface, backend and LLM features built end to end" }
+      ],
+      houses: ["Devsinc", "Innovent", "Technisia", "Strugbits", "Avanza Solutions", "Instechsol", "Cyngro", "10Pearls"],
+      stages: [
+        [
+          { n: "Meta Front-End Developer Professional Certificate", p: "Meta (Coursera)", c: "Coursera subscription", note: "React, JavaScript, HTML and CSS" },
+          { n: "Meta Back-End Developer Professional Certificate", p: "Meta (Coursera)", c: "Coursera subscription", note: "9-course series; Python, Django, MySQL and APIs" }
+        ],
+        [
+          { n: "AWS Certified Developer – Associate (DVA-C03)", p: "AWS", c: "$150", note: "DVA-C03 replaces DVA-C02 from December 1, 2026" },
+          { n: "MongoDB Certified Associate Developer", p: "MongoDB", c: "Check vendor page" }
+        ],
+        [
+          { n: "AWS Certified Solutions Architect – Associate", p: "AWS", c: "$150", td: true }
+        ]
+      ],
+      courses: [
+        { s: 1, n: "Meta Front-End and Back-End Developer course series", p: "Coursera", c: "Subscription" },
+        { s: 1, n: "freeCodeCamp full stack curriculum", p: "freeCodeCamp", c: "Free" },
+        { s: 2, n: "MongoDB University developer learning path", p: "MongoDB", c: "Free" },
+        { s: 2, n: "AWS Skill Builder developer learning path", p: "AWS", c: "Free" }
+      ]
+    }
+  ];
+
+  const stages = [
+    { s: "Foundation", m: "0 to 3 months", d: "Free or low-cost foundation credentials that establish core concepts and vocabulary." },
+    { s: "Associate", m: "3 to 6 months", d: "Associate-level credentials tied to a specific job role." },
+    { s: "Advanced", m: "6 to 12 months", d: "One advanced credential, attempted alongside a portfolio project or a first job." }
+  ];
+
+  let tr = 0, st = 0;
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  $("tracks").innerHTML = tracks.map((t, i) =>
+    `<button class="track" type="button" data-i="${i}" style="--c:${t.color}"><div class="n">Track ${i + 1}</div><div class="t">${t.t}</div></button>`).join("");
+  document.querySelectorAll(".track").forEach(b => b.onclick = () => { tr = +b.dataset.i; st = 0; renderTrack(); });
+
+  function renderTrack() {
+    const T = tracks[tr];
+    document.documentElement.style.setProperty("--accent", T.color);
+    document.documentElement.style.setProperty("--accent-soft", T.soft);
+    document.querySelectorAll(".track").forEach((b, i) => b.classList.toggle("active", i === tr));
+    $("roles").innerHTML = T.roles.map(x => `<div class="role"><div class="r">${esc(x.r)}</div><div class="at">${esc(x.at)}</div><div class="d">${esc(x.d)}</div>${x.certs && x.certs.length ? `<div class="asks">${x.certs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}</div>`).join("");
+    $("houses").innerHTML = T.houses.map(h => `<span class="house">${esc(h)}</span>`).join("");
+    $("courses").innerHTML = T.courses.map(x => `
+      <div class="course">
+        <div class="stg">${x.s ? "Stage " + x.s : "Optional"}</div>
+        <div><div class="cn">${esc(x.n)}</div><div class="cf">${esc(x.p)}</div></div>
+        <div class="cc">${esc(x.c)}</div>
+      </div>`).join("");
+    $("extra").textContent = T.extra || "";
+    renderStage();
+  }
+
+  function renderStage() {
+    $("steps").innerHTML = stages.map((s, i) =>
+      (i ? `<div class="bar${i <= st ? " done" : ""}"></div>` : "") +
+      `<button class="step${i === st ? " active" : i < st ? " done" : ""}" type="button" data-i="${i}">
+         <span class="c">${i + 1}</span><span class="txt"><div class="s">${s.s}</div><div class="m">${s.m}</div></span>
+       </button>`).join("");
+    document.querySelectorAll(".step").forEach(b => b.onclick = () => { st = +b.dataset.i; renderStage(); });
+    $("intro").textContent = stages[st].d;
+    $("certs").innerHTML = tracks[tr].stages[st].map(x => `
+      <div class="cert">
+        <h3>${esc(x.n)}</h3>
+        <div class="row"><span>${esc(x.p)}</span><span>&middot;</span><span class="cost">${esc(x.c)}</span>${x.td ? '<span class="td">TD</span>' : ""}</div>
+        ${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
+      </div>`).join("");
+    $("prev").hidden = st === 0;
+    $("next").hidden = st === 2;
+  }
+
+  $("prev").onclick = () => { if (st > 0) { st--; renderStage(); } };
+  $("next").onclick = () => { if (st < 2) { st++; renderStage(); } };
+  renderTrack();
+</script>
+</body>
+</html>
