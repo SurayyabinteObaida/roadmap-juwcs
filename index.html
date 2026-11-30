@@ -160,6 +160,8 @@
   .proj a:hover { text-decoration: none; border-color: var(--c); }
   .proj .pt { font-size: 0.78rem; font-weight: 600; color: var(--c); }
   .proj .pd { font-size: 0.92rem; }
+  .role .jd { display: inline-block; margin-top: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+  .role .jd::after { content: " \2197"; }
   /* More information */
   .more { margin-top: 2rem; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 0 2rem; }
   .acc:last-child { border-bottom: 0; }
@@ -343,7 +345,7 @@
   <div class="roles-grid" id="roles"></div>
   <div class="houses-label">Pakistani companies hiring in this area</div>
   <div class="houses" id="houses"></div>
-  <div class="small">Roles, requirements and certifications are taken from job posts by these companies on Indeed, Glassdoor, Bayt, Rozee and company career pages in 2026. Click a company to see its current openings on LinkedIn.</div>
+  <div class="small">Roles, requirements and certifications are taken from job posts by these companies. "View JD" opens the original post; "View posts" opens the job board listing where it appeared. Posts were found on Indeed, Glassdoor, Bayt, Rozee and company career pages in 2026. Click a company to see its current openings on LinkedIn.</div>
 </div>
 
 <a class="profile-card" href="#/profile">
@@ -416,13 +418,8 @@
   const tracks = [
     {
       id: "ai", t: "AI and Generative AI", gap: [["Artificial Intelligence", "Search, knowledge representation, introduction to machine learning", "LLM applications, retrieval-augmented generation (RAG), AI agents", "Agentic AI Explained, Building RAG Agents, then NCA-GENL"], ["Machine Learning / Neural Networks", "Regression, classification, backpropagation", "Training models in PyTorch, computer vision, model evaluation", "Fundamentals of Deep Learning; one computer vision project"], ["Probability and Statistics, Linear Algebra", "Distributions, hypothesis testing, matrices", "Exploratory data analysis and feature engineering on real datasets", "OCI AI Foundations; analyse a public dataset in a notebook"], ["Programming Fundamentals, OOP", "C++ or Java basics", "Python, backend APIs that serve model predictions, cloud deployment", "Build a small inference API in Python and deploy it"]], like: "For you if you like models, data and building smart features", start: { t: "Agentic AI Explained", d: "Free NVIDIA course \u00b7 about 1 hour \u00b7 no coding needed", u: "https://www.nvidia.com/en-us/training/online/" }, pay: [ { t: "Machine learning engineers average PKR 158,000 a month (all experience levels)", u: "https://pk.indeed.com/career/machine-learning-engineer/salaries", s: "Indeed" } ], color: "#3b5bdb", soft: "#edf1ff",
-      roles: [
-        { r: "Trainee / Associate ML Engineer", at: "Folio3, ImagineArt, Avanceon, HBL (Tech Trainee - AI)", d: "Python, PyTorch, CNNs and RNNs, computer vision, backend APIs for model inference, deployment on AWS, Azure or Google Cloud" },
-        { r: "Associate AI Engineer", at: "CodeNinja, Contour Software", d: "Building AI features under mentorship of senior engineers" },
-        { r: "Associate MLOps Engineer", at: "ImagineArt", d: "Deploying, scaling and monitoring models in production" },
-        { r: "AI Automation Engineer", at: "10Pearls", d: "AI agents and workflow automation, including the Microsoft ecosystem" }
-      ],
-      houses: ["Arbisoft", "10Pearls", "Folio3", "CodeNinja", "ImagineArt", "Contour Software", "Systems Limited"],
+      roles: [{"r": "Trainee / Associate ML Engineer", "at": "Folio3", "d": "Fresh graduates; CNNs and RNNs, computer vision, backend APIs for model inference, deployment on AWS, Google Cloud or Azure", "jd": "https://folio3.com/jobs/trainee-associate-machine-learning-engineer/"}, {"r": "Associate AI Engineer", "at": "CodeNinja", "d": "Early-career role building AI-assisted features in production alongside senior engineers", "jd": "https://aijobs.app/associate-ai-engineer-codeninja-7679005"}, {"r": "Associate MLOps Engineer", "at": "ImagineArt", "d": "Deploying, scaling and monitoring AI models in production with data scientists and developers", "jd": "https://www.jobless.dev/jobs/associate-mlops-engineer-at-imagineart-f3d08421"}, {"r": "Associate Software Engineer (Python + AI/ML)", "at": "Devsinc", "d": "Writing and reviewing code, testing and debugging applications with AI/ML components", "jd": "https://builtin.com/job/associate-software-engineer-pythonaiml/3661485"}],
+      houses: ["Folio3", "CodeNinja", "ImagineArt", "Devsinc", "Arbisoft", "Systems Limited", "Contour Software"],
       stages: [
         [
           { n: "OCI AI Foundations Associate", p: "Oracle", c: "Free" },
@@ -451,13 +448,8 @@
     },
     {
       id: "cloud", t: "Cloud and DevOps", gap: [["Operating Systems", "Processes, memory, scheduling, file systems", "Linux administration and shell scripting", "Daily Linux practice; KCNA"], ["Computer Networks", "TCP/IP, OSI model, routing", "Cloud networking: virtual networks, load balancers, DNS", "AWS Cloud Practitioner, OCI Foundations"], ["Software Engineering", "SDLC, process models, documentation", "CI/CD with GitHub Actions or Jenkins, Git workflows, Terraform", "Automate one of your projects with GitHub Actions; Terraform Associate"], ["Parallel and Distributed Computing", "Concurrency, distributed systems concepts", "Containers and Kubernetes", "Docker on your projects, then KCNA and CKA"]], like: "For you if you like servers, automation and keeping systems running", start: { t: "OCI Foundations Associate", d: "Free Oracle course and free exam \u00b7 earn your first cloud certificate", u: "https://blogs.oracle.com/oracleuniversity/?p=881" }, pay: [ { t: "Junior DevOps job posts: PKR 40,000 to 80,000 a month", u: "https://pk.indeed.com/q-junior-devops-jobs.html", s: "Indeed" }, { t: "DevOps engineers at Systems Limited and Contour Software: about PKR 2,000,000 a year", u: "https://pk.indeed.com/career/devops-engineer/salaries", s: "Indeed" } ], color: "#0c8599", soft: "#e6f6f8",
-      roles: [
-        { r: "Associate DevOps Engineer", at: "Devsinc", d: "6 months to 1 year; CI/CD with GitHub Actions, Jenkins or GitLab CI; Terraform or CloudFormation; Git; basic AWS, Azure or GCP" },
-        { r: "Trainee / Junior DevOps Engineer", at: "RIKSOF, Big Byte Insights", d: "Supporting CI/CD in hybrid AWS and GCP environments alongside senior engineers" },
-        { r: "Cloud Engineer (Azure)", at: "Systems Limited", d: "Azure Kubernetes Service, Terraform, Azure DevOps, Linux and Windows administration", certs: [] },
-        { r: "DevOps and Cloud Support Engineer", at: "Eurus Technologies", d: "Level 1 operational support for AWS", certs: ["AWS or other cloud certification preferred"] }
-      ],
-      houses: ["Systems Limited", "Devsinc", "Emumba", "NorthBay", "Contour Software", "Xgrid", "VentureDive"],
+      roles: [{"r": "Associate DevOps Engineer", "at": "Devsinc", "d": "6 months to 1 year; CI/CD with GitHub Actions, Jenkins or GitLab CI; Terraform or CloudFormation; Git; basic AWS, Azure or GCP", "jd": "https://www.bayt.com/en/pakistan/jobs/associate-devops-engineer-74675126/"}, {"r": "Junior DevOps Engineer", "at": "Carpe Diem Team (remote)", "d": "CI/CD, Docker, cloud and Kubernetes; PKR 60,000 to 80,000 a month", "jd": "https://pk.indeed.com/q-junior-devops-jobs.html", "jl": "View posts"}, {"r": "Associate Software Engineer (Python + DevOps)", "at": "Devsinc", "d": "Junior role combining Python development with DevOps work", "jd": "https://builtin.com/job/asoociate-software-engineer-python-devops/7522287"}, {"r": "Cloud Engineer (next step, 3 to 5 years)", "at": "Systems Limited", "d": "Terraform, Azure DevOps, Azure administration, Linux and Windows", "certs": ["Azure, networking and Kubernetes certifications highly desirable"], "jd": "https://www.rozee.pk/cloud-engineer-lahore-jobs-1922837"}],
+      houses: ["Devsinc", "Systems Limited", "Carpe Diem Team", "Emumba", "NorthBay", "Contour Software", "Xgrid"],
       stages: [
         [
           { n: "AWS Certified Cloud Practitioner (CLF-C02)", p: "AWS", c: "$100", td: true },
@@ -483,13 +475,8 @@
     },
     {
       id: "security", t: "Cybersecurity", gap: [["Information Security", "CIA triad, cryptography, access control", "Monitoring alerts in SIEM, EDR and XDR tools; incident response", "ISC2 CC, then CompTIA Security+"], ["Computer Networks", "Protocols, OSI model, addressing", "Packet analysis, firewalls, network defence", "CompTIA Network+ or CCNA; capture traffic with Wireshark"], ["Operating Systems", "OS internals, users and permissions", "Hardening Windows and Linux, reading system logs", "Build a home lab with a free SIEM such as Wazuh"]], like: "For you if you like finding weaknesses and protecting systems", start: { t: "Introduction to Cybersecurity", d: "Free Cisco Networking Academy course \u00b7 self-paced", u: "https://www.netacad.com/" }, pay: [ { t: "Junior SOC analysts: about PKR 600,000 a year", u: "https://www.payscale.com/research/PK/Job=Junior_SOC_Analyst/Salary", s: "Payscale" } ], color: "#c92a2a", soft: "#fdecec",
-      roles: [
-        { r: "SOC Analyst L1", at: "CureMD, Alykas", d: "Monitoring alerts in SIEM, EDR and XDR tools; first response to phishing and malware incidents", certs: ["CEH", "ISC2 CC", "CompTIA Security+"] },
-        { r: "Junior SOC Analyst", at: "Abacus Outsourcing", d: "Fresh graduates to 2 years; monitoring, threat identification and incident response", certs: ["CompTIA Security+", "CEH", "Cisco CyberOps Associate", "CySA+"] },
-        { r: "SOC Analyst / Security Engineer", at: "Ebryx", d: "Managed SOC services, malware research and security engineering" },
-        { r: "Cybersecurity Specialist", at: "HBL and other banks", d: "Security and privacy requirements for banking systems" }
-      ],
-      houses: ["Ebryx", "CureMD", "Abacus Outsourcing", "Alykas", "Trillium Information Security Systems", "1LINK", "HBL"],
+      roles: [{"r": "SOC Analyst L1", "at": "CureMD", "d": "Monitoring alerts in SIEM, EDR and XDR tools; first response to phishing and malware incidents", "certs": ["CEH", "ISC2 CC", "CompTIA Security+"], "jd": "https://www.bayt.com/ar/pakistan/jobs/soc-analyst-l1-74929055/"}, {"r": "Junior SOC Analyst", "at": "Abacus Outsourcing", "d": "Fresh graduates to 2 years; monitoring, threat identification and incident response", "certs": ["CompTIA Security+", "CEH", "Cisco CyberOps Associate", "CySA+"], "jd": "https://bebee.com/pk/jobs/soc-analyst-abacus-outsourcing-lahore--theirstack-690215624"}, {"r": "SOC Analyst (fresh graduates)", "at": "Ebryx", "d": "Fresh graduate SOC analyst roles alongside ML and big data engineers", "jd": "https://pucit.edu.pk/job-opportunities-for-alumni-fresh-grads-at-ebryx/"}, {"r": "SOC Analyst L1", "at": "Kidan", "d": "Level 1 security monitoring role posted November 2026", "jd": "https://www.rozee.pk/soc-analyst-l1-lahore-jobs-1942243"}],
+      houses: ["CureMD", "Abacus Outsourcing", "Ebryx", "Kidan", "Trillium Information Security Systems", "1LINK"],
       stages: [
         [
           { n: "Certified in Cybersecurity (CC)", p: "ISC2", c: "Check vendor page", note: "Free route closed to new enrollments" },
@@ -510,13 +497,9 @@
       ]
     },
     {
-      id: "data", t: "Data and Software Engineering", gap: [["Database Systems", "ER modelling, SQL, normalisation, transactions", "Advanced SQL, NoSQL databases, query tuning", "Oracle SQL Associate, MongoDB DBA Associate"], ["Data Structures and Algorithms", "Complexity, trees, hashing, sorting", "Coding interview problems; efficient data processing", "Regular problem-solving practice"], ["Software Engineering", "Requirements, UML, process models", "Agile and Scrum delivery with Jira", "PSM I"], ["Programming Fundamentals, OOP", "C++ or Java basics", "Python, PySpark and Databricks for data pipelines", "Databricks Data Engineer Associate; one ETL project"]], like: "For you if you like databases, SQL and organising information", start: { t: "Oracle AI Database Foundations Associate", d: "Free Oracle course and free exam", u: "https://mylearn.oracle.com/" }, pay: [ { t: "Data engineers average PKR 226,000 a month (all experience levels)", u: "https://pk.indeed.com/career/data-engineer/salaries", s: "Indeed" }, { t: "Data analysts average PKR 68,000 a month", u: "https://pk.indeed.com/career/data-analyst/salaries", s: "Indeed" } ], color: "#2b8a3e", soft: "#eaf6ec",
-      roles: [
-        { r: "Associate Software Engineer (Python)", at: "Devsinc", d: "Python, OOP, Django, Flask or FastAPI, REST APIs" },
-        { r: "Data Engineer", at: "Devsinc", d: "Data pipelines on Databricks with Python, PySpark and SQL; AWS, Azure or GCP data services" },
-        { r: "Data Engineer / Consultant", at: "Systems Limited", d: "Data analytics and pipelines for enterprise clients" }
-      ],
-      houses: ["Devsinc", "Systems Limited", "Arbisoft", "10Pearls", "NetSol Technologies", "Techlogix", "VentureDive"],
+      id: "data", t: "Data and Software Engineering", gap: [["Database Systems", "ER modelling, SQL, normalisation, transactions", "Advanced SQL, NoSQL databases, query tuning", "Oracle SQL Associate, MongoDB DBA Associate"], ["Data Structures and Algorithms", "Complexity, trees, hashing, sorting", "Coding interview problems; efficient data processing", "Regular problem-solving practice"], ["Software Engineering", "Requirements, UML, process models", "Agile and Scrum delivery with Jira", "PSM I"], ["Programming Fundamentals, OOP", "C++ or Java basics", "Python and big data tools for data pipelines and warehousing", "Databricks Data Engineer Associate; one ETL project"]], like: "For you if you like databases, SQL and organising information", start: { t: "Oracle AI Database Foundations Associate", d: "Free Oracle course and free exam", u: "https://mylearn.oracle.com/" }, pay: [ { t: "Data engineers average PKR 226,000 a month (all experience levels)", u: "https://pk.indeed.com/career/data-engineer/salaries", s: "Indeed" }, { t: "Entry data job posts: PKR 25,000 to 60,000 a month", u: "https://www.rozee.pk/associate-data-engineer-lahore-jobs-1892786", s: "Rozee" } ], color: "#2b8a3e", soft: "#eaf6ec",
+      roles: [{"r": "Associate Data Engineer", "at": "Teknosys (Jazz)", "d": "0 to 3 years; databases, data warehousing and big data concepts; Agile", "jd": "https://jobs.workable.com/jobs/59428cc0-39ee-4664-a56d-fd0ec1f9da3f"}, {"r": "Associate Data Engineer", "at": "Axiom World", "d": "Students and recent graduates; building data solutions; PKR 25,000 to 30,000 a month", "jd": "https://www.rozee.pk/associate-data-engineer-lahore-jobs-1892786"}, {"r": "Junior Oracle DBA", "at": "Inbox Business Technologies", "d": "On-site junior database administration role in Lahore", "jd": "https://apply.workable.com/inbox-business-technologies/jobs/view/8CD1181D31"}, {"r": "Database Engineer", "at": "Karachi employer (via Qureos)", "d": "0 to 1 year; stored procedures and SQL scripts; Power BI a plus; PKR 55,000 to 60,000 a month", "jd": "https://app.qureos.com/jobs/executive-data-base-engineer-1768207088873"}],
+      houses: ["Teknosys (Jazz)", "Axiom World", "Inbox Business Technologies", "Folio3", "Devsinc", "Systems Limited"],
       stages: [
         [
           { n: "Oracle AI Database Foundations Associate", p: "Oracle", c: "Free" },
@@ -542,13 +525,8 @@
     },
     {
       id: "mobile", t: "Mobile App Development", gap: [["Mobile Application Development", "Android or Flutter basics, layouts, activities", "Published apps, state management, REST APIs", "Android Basics with Compose or Flutter codelabs; publish one app"], ["Object-Oriented Programming", "Classes, inheritance, polymorphism", "Kotlin or Dart in production code", "Meta Android Developer certificate"], ["Human-Computer Interaction", "Usability principles, prototyping", "Clean UI that follows platform design guidelines", "Redesign one of your apps; show before and after"], ["Database Systems", "SQL and relational design", "Firebase, local storage, connecting to backend APIs", "AWS Developer Associate"]], like: "For you if you like designing and building apps people use on their phones", start: { t: "Android Basics with Compose", d: "Free Google course \u00b7 build your first app", u: "https://developer.android.com/courses" }, pay: [ { t: "Flutter developer job posts: PKR 30,000 to 60,000 a month to start", u: "https://pk.indeed.com/cmp/Devsrank/salaries/Application-Developer", s: "Indeed" }, { t: "Entry-level Flutter developers: about PKR 470,000 a year", u: "https://www.payscale.com/research/PK/Job=Flutter_Developer/Salary/d25297e6/Entry-Level", s: "Payscale" } ], color: "#d9480f", soft: "#fff1e8",
-      roles: [
-        { r: "Junior Flutter Developer", at: "Burgeon, Thingtrax, Symufolk", d: "Cross-platform apps in Flutter and Dart; Burgeon asks for at least 1 year of mobile experience" },
-        { r: "Junior Mobile App Developer (React Native / Flutter)", at: "Devronix Solutions", d: "Building and maintaining cross-platform apps with React Native and Flutter" },
-        { r: "Junior Android Kotlin Developer", at: "Funprime Technologies", d: "1 to 2 years building native Android apps in Kotlin" },
-        { r: "Android Developer (Intern)", at: "Innovagic Technologies", d: "Mobile and Flutter development alongside UI/UX teams" }
-      ],
-      houses: ["Burgeon", "Thingtrax", "Symufolk", "Devronix Solutions", "Funprime Technologies", "Innovagic Technologies", "APPINSNAP", "MeezoTech"],
+      roles: [{"r": "Associate Software Engineer (Flutter)", "at": "Devsinc", "d": "Entry-level Flutter and Dart development for iOS and Android", "jd": "https://builtin.com/job/associate-software-engineer-flutter/3714413"}, {"r": "Junior Mobile App Developer (React Native / Flutter)", "at": "Devronix Solutions", "d": "Building and maintaining cross-platform apps; Junior Flutter roles also at Thingtrax", "jd": "https://pk.indeed.com/q-flutter-developer,-jazz-jobs.html", "jl": "View posts"}, {"r": "Junior Android Kotlin Developer", "at": "Funprime Technologies", "d": "1 to 2 years building native Android apps in Kotlin", "jd": "https://www.rozee.pk/job/jsearch/q/Junior%20Android%20Developers", "jl": "View posts"}, {"r": "Android Developer (Intern)", "at": "Innovagic Technologies", "d": "Mobile and Flutter development alongside UI/UX teams", "jd": "https://www.rozee.pk/job/jsearch/q/Junior%20Android%20Developers", "jl": "View posts"}],
+      houses: ["Devsinc", "Devronix Solutions", "Thingtrax", "Funprime Technologies", "Innovagic Technologies", "APPINSNAP", "Xynotech"],
       stages: [
         [
           { n: "Meta Android Developer Professional Certificate", p: "Meta (Coursera)", c: "Coursera subscription", note: "12-course series; course-based certificate" },
@@ -570,13 +548,8 @@
     },
     {
       id: "fullstack", t: "Full Stack Development", gap: [["Web Engineering / Web Technologies", "HTML, CSS, JavaScript, server-side pages", "React, Node.js, Express, MongoDB (the MERN stack)", "Meta Front-End and Back-End certificates; freeCodeCamp"], ["Database Systems", "SQL and relational design", "SQL and NoSQL together in one application", "MongoDB Associate Developer"], ["Object-Oriented Programming, Data Structures", "OOP concepts, algorithms", "OOP and data structures questions in technical interviews", "Regular problem-solving practice"], ["Software Engineering", "SDLC, requirements, testing basics", "Git, code review, deployment to the cloud", "AWS Developer Associate; deploy one full app"]], like: "For you if you like building websites from the interface to the server", start: { t: "freeCodeCamp web development curriculum", d: "Free \u00b7 start with HTML and CSS in your browser", u: "https://www.freecodecamp.org/learn" }, pay: [ { t: "Junior developers average PKR 51,000 a month", u: "https://pk.indeed.com/career/junior-developer/salaries", s: "Indeed" }, { t: "Entry-level developers average PKR 97,000 a month", u: "https://pk.indeed.com/career/entry-level-developer/salaries", s: "Indeed" } ], color: "#7048e8", soft: "#f1edff",
-      roles: [
-        { r: "Associate Software Engineer (Open Stack)", at: "Devsinc", d: "Fresh graduates up to 6 months; OOP, data structures and algorithms, SQL and NoSQL databases" },
-        { r: "MERN Stack Intern / Junior MERN Developer", at: "Cyngro, Instechsol", d: "MongoDB, Express.js, React and Node.js; final-year students and fresh graduates" },
-        { r: "Full Stack Developer (MERN)", at: "Innovent, Technisia, Strugbits, Avanza Solutions", d: "Developing and maintaining web applications across front end and back end" },
-        { r: "Full Stack AI Development Intern", at: "Syntax", d: "Interface, backend and LLM features built end to end" }
-      ],
-      houses: ["Devsinc", "Innovent", "Technisia", "Strugbits", "Avanza Solutions", "Instechsol", "Cyngro", "10Pearls"],
+      roles: [{"r": "Associate Software Engineer (OpenStack)", "at": "Devsinc", "d": "Node.js, React, React Native, Next.js; fundamentals shown through coursework, FYP and personal projects", "jd": "https://apply.workable.com/devsinc-17/jobs/view/52AA5BD32C"}, {"r": "Associate Software Engineer (MERN)", "at": "Devsinc", "d": "MongoDB, Express.js, React and Node.js; HTML, CSS and JavaScript", "jd": "https://apply.workable.com/devsinc-17/jobs/view/DB54EE4DA2"}, {"r": "MERN Stack Intern", "at": "Cyngro", "d": "Final-year students and fresh graduates; programming and OOP basics", "jd": "https://pk.indeed.com/q-mern-stack-remote-intern-jobs.html", "jl": "View posts"}, {"r": "Full Stack AI Development Intern (paid)", "at": "Syntax", "d": "Interface, backend and LLM features built end to end", "jd": "https://pk.indeed.com/q-mern-stack-remote-intern-jobs.html", "jl": "View posts"}],
+      houses: ["Devsinc", "Cyngro", "Syntax", "Innovent", "Technisia", "Strugbits", "Avanza Solutions"],
       stages: [
         [
           { n: "Meta Front-End Developer Professional Certificate", p: "Meta (Coursera)", c: "Coursera subscription", note: "React, JavaScript, HTML and CSS" },
@@ -600,14 +573,9 @@
     {
       id: "sqa", t: "Software Quality Assurance", gap: [["Software Engineering / Software Quality Engineering", "SDLC, testing levels, black-box and white-box testing", "STLC, test case design, bug reporting, regression testing", "ISTQB Foundation Level (CTFL)"], ["Database Systems", "SQL queries", "SQL to verify data behind the application", "Write SQL checks for one of your test projects"], ["Web Engineering / Web Technologies", "HTML, JavaScript, HTTP", "API testing with Postman; automation with Selenium or Playwright", "Test Automation University (free)"], ["Software Project Management", "Process models, planning", "Agile and Scrum teams, Jira, CI/CD exposure", "PSM I; run your tests in GitHub Actions"]], like: "For you if you like finding bugs and making sure software works", color: "#c2255c", soft: "#fdeef4",
       start: { t: "Test Automation University", d: "Free courses on Selenium, Playwright and API testing, with certificates", u: "https://testautomationu.applitools.com/" },
-      pay: [ { t: "Associate SQA job posts: PKR 55,000 to 100,000 a month", u: "https://www.glassdoor.com/Job/lahore-sqa-engineer-jobs-SRCH_IL.0,6_IM1625_KO7,19.htm", s: "Glassdoor" } ],
-      roles: [
-        { r: "Associate SQA Engineer (Fresh)", at: "Dubizzle Labs, Clustox", d: "Manual web testing; working with developers to design test plans" },
-        { r: "Associate SQA Engineer", at: "Hul Hub", d: "0 to 6 months; testing web applications, basic SQL to verify data, SDLC and STLC" },
-        { r: "Associate SQA Engineer", at: "NexaQuanta", d: "Manual, regression and API testing with Postman; TestRail; Agile and Scrum" },
-        { r: "SQA Engineer", at: "Technosoft Solutions", d: "6 months to 1 year; exposure to CI/CD and Git", certs: ["ISTQB (nice to have)"] }
-      ],
-      houses: ["Dubizzle Labs", "Clustox", "NexaQuanta", "CureMD", "Contour Software", "10Pearls", "Technosoft Solutions", "AcclivousByte"],
+      pay: [ { t: "Associate SQA job posts: PKR 60,000 to 100,000 a month", u: "https://www.glassdoor.com/Job/lahore-sqa-engineer-jobs-SRCH_IL.0,6_IM1625_KO7,19.htm", s: "Glassdoor" } ],
+      roles: [{"r": "Associate SQA Engineer (Fresh)", "at": "Dubizzle Labs, Clustox", "d": "Manual web testing; working with developers to design test plans", "jd": "https://www.glassdoor.com/Job/pakistan-sqa-engineer-jobs-SRCH_IL.0,8_IN192_KO9,21.htm", "jl": "View posts"}, {"r": "Associate SQA Engineer", "at": "AcclivousByte, NKU Technologies", "d": "Manual testing; PKR 60,000 to 100,000 a month (employer provided)", "jd": "https://www.glassdoor.com/Job/lahore-sqa-engineer-jobs-SRCH_IL.0,6_IM1625_KO7,19.htm", "jl": "View posts"}, {"r": "Associate SQA Engineer", "at": "NexaQuanta", "d": "Manual, regression and API testing with Postman; TestRail; SQL; Agile and Scrum", "jd": "https://www.rozee.pk/job/jsearch/q/Software%20Quality%20Assurance%20Engineer%20-%20SQA/", "jl": "View posts"}, {"r": "SQA Engineer", "at": "Technosoft Solutions", "d": "6 months to 1 year; exposure to CI/CD and Git", "certs": ["ISTQB (nice to have)"], "jd": "https://pk.indeed.com/q-sqa-jobs.html", "jl": "View posts"}],
+      houses: ["Dubizzle Labs", "Clustox", "AcclivousByte", "NKU Technologies", "NexaQuanta", "Technosoft Solutions", "CureMD", "10Pearls"],
       stages: [
         [
           { n: "ISTQB Certified Tester Foundation Level (CTFL v4.0)", p: "ISTQB, via the Pakistan Software Testing Board", c: "$229 standard; check local fee", note: "Must be passed before any other ISTQB exam" }
@@ -758,7 +726,7 @@
     $("t-title").textContent = T.t;
     $("t-like").textContent = T.like;
     $("gap").innerHTML = T.gap.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-    $("roles").innerHTML = T.roles.map(x => `<div class="role"><div class="r">${esc(x.r)}</div><div class="at">${esc(x.at)}</div><div class="d">${esc(x.d)}</div>${x.certs && x.certs.length ? `<div class="asks">${x.certs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}</div>`).join("");
+    $("roles").innerHTML = T.roles.map(x => `<div class="role"><div class="r">${esc(x.r)}</div><div class="at">${esc(x.at)}</div><div class="d">${esc(x.d)}</div>${x.jd ? `<a class="jd" href="${x.jd}" target="_blank" rel="noopener">${x.jl || "View JD"}</a>` : ""}${x.certs && x.certs.length ? `<div class="asks">${x.certs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}</div>`).join("");
     $("houses").innerHTML = T.houses.map(h => `<a class="house" href="${jobs(h)}" target="_blank" rel="noopener">${esc(h)}</a>`).join("");
     $("courses").innerHTML = T.courses.map(x => `
       <div class="course">
