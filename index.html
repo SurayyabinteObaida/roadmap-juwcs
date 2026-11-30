@@ -93,6 +93,11 @@
   .role .asks span { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; font-size: 0.74rem; font-weight: 500; padding: 0.05rem 0.45rem; }
   .houses-label { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem; }
   .houses { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  a.ext { color: var(--text); text-decoration: none; border-bottom: 1px solid #c9cfda; }
+  a.ext:hover { color: var(--accent); border-bottom-color: var(--accent); text-decoration: none; }
+  a.ext::after { content: " \2197"; font-size: 0.8em; color: var(--muted); }
+  a.house { color: var(--text); text-decoration: none; background: var(--bg); }
+  a.house:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
   .house { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.88rem; font-weight: 500; }
   .small { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
   .courses { border-top: 1px solid var(--line); }
@@ -102,6 +107,20 @@
   .course .cf { font-size: 0.84rem; color: var(--muted); }
   .course .cc { font-weight: 600; white-space: nowrap; }
 
+  .free { margin-top: 1.5rem; background: rgba(255,255,255,0.75); border: 1px solid #d6dcf0; border-radius: 14px; padding: 1rem 1.25rem; }
+  .free-h { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.4rem; }
+  .free-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem 1.5rem; font-size: 0.9rem; color: #374151; }
+  .track .like { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; line-height: 1.35; }
+  .start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; background: var(--accent); color: #fff; border-radius: 16px; padding: 1.2rem 1.6rem; margin-bottom: 1.5rem; }
+  .start .sl { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+  .start .st { font-size: 1.1rem; font-weight: 600; }
+  .start .sd { font-size: 0.88rem; opacity: 0.9; }
+  .start a { background: #fff; color: var(--accent); font-weight: 600; padding: 0.55rem 1.2rem; border-radius: 999px; white-space: nowrap; }
+  .start a:hover { text-decoration: none; opacity: 0.92; }
+  .pay { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; }
+  .pay span { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.9rem; font-size: 0.88rem; }
+  .pay b { color: var(--text); }
+  .pay a { font-size: 0.78rem; margin-left: 0.3rem; }
   /* More information */
   .more { margin-top: 2rem; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 0 2rem; }
   .acc:last-child { border-bottom: 0; }
@@ -126,6 +145,7 @@
     .wrap { padding: 0 1.25rem; }
     header h1 { font-size: 1.75rem; }
     .tracks, .roles-grid { grid-template-columns: 1fr 1fr; }
+    .free-items { grid-template-columns: 1fr; }
     .block { padding: 1.25rem; }
     .step .txt { display: none; }
     .course { grid-template-columns: 1fr auto; }
@@ -140,6 +160,14 @@
   <div class="date">Updated November 28, 2026</div>
   <h1>Professional Certification Roadmap for Graduating Students</h1>
   <p class="sub">Career roles in Pakistan, the certifications that support them, and the courses that prepare for them.</p>
+  <div class="free">
+    <div class="free-h">Your first certificate can cost nothing</div>
+    <div class="free-items">
+      <span><b>Free exams:</b> Oracle Foundations certifications, including AI, Agentic AI, Cloud and Database</span>
+      <span><b>Free courses:</b> NVIDIA Agentic AI Explained, Building RAG Agents and Fundamentals of Deep Learning</span>
+      <span><b>Paid exam?</b> Tech Destination pays back up to PKR 70,000 after you pass</span>
+    </div>
+  </div>
 </header>
 </div></div>
 
@@ -148,13 +176,16 @@
 <div class="label">Choose a track</div>
 <div class="tracks" id="tracks"></div>
 
+<div class="start" id="start"></div>
+
 <div class="block">
   <div class="bh"><span class="k">01</span><h2>Career roles in Pakistan</h2></div>
   <p class="stage-intro">Entry-level roles from recent job posts. Certification tags show what the job post asked for.</p>
+  <div class="pay" id="pay"></div>
   <div class="roles-grid" id="roles"></div>
   <div class="houses-label">Pakistani companies hiring in this area</div>
   <div class="houses" id="houses"></div>
-  <div class="small">Roles, requirements and certifications are taken from job posts by these companies on Indeed, Glassdoor, Bayt and company career pages in 2026. Check each careers page for current openings.</div>
+  <div class="small">Roles, requirements and certifications are taken from job posts by these companies on Indeed, Glassdoor, Bayt and company career pages in 2026. Click a company to see its current openings on LinkedIn.</div>
 </div>
 
 <div class="block">
@@ -244,14 +275,19 @@
   </details>
 </div>
 
-<footer>Exam fees and programs change; confirm details on each vendor page before registering.</footer>
+<footer>Exam fees and programs change; confirm details on each vendor page before registering. <span id="visits" style="opacity:0.6"></span></footer>
+<script data-goatcounter="https://juwcs-roadmap.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<script>
+  if (window.goatcounter && window.goatcounter.visit_count) window.goatcounter.visit_count({ append: '#visits', no_branding: true });
+</script>
+<style>#visits #gcvc { display: inline; font-size: 0.8rem; color: var(--muted); border: 0; background: none; }</style>
 
 </div>
 
 <script>
   const tracks = [
     {
-      t: "AI and Generative AI", color: "#3b5bdb", soft: "#edf1ff",
+      t: "AI and Generative AI", like: "For you if you like models, data and building smart features", start: { t: "Agentic AI Explained", d: "Free NVIDIA course \u00b7 about 1 hour \u00b7 no coding needed", u: "https://www.nvidia.com/en-us/training/online/" }, pay: [ { t: "Machine learning engineers average PKR 158,000 a month (all experience levels)", u: "https://pk.indeed.com/career/machine-learning-engineer/salaries", s: "Indeed" } ], color: "#3b5bdb", soft: "#edf1ff",
       roles: [
         { r: "Trainee / Associate ML Engineer", at: "Folio3, ImagineArt, Avanceon, HBL (Tech Trainee - AI)", d: "Python, PyTorch, CNNs and RNNs, computer vision, backend APIs for model inference, deployment on AWS, Azure or Google Cloud" },
         { r: "Associate AI Engineer", at: "CodeNinja, Contour Software", d: "Building AI features under mentorship of senior engineers" },
@@ -277,16 +313,16 @@
       ],
       courses: [
         { s: 1, n: "Agentic AI Explained", p: "NVIDIA DLI · 1 hour", c: "Free" },
-        { s: 1, n: "Fundamentals of Deep Learning", p: "NVIDIA DLI · 8 hours", c: "$90" },
-        { s: 2, n: "Building RAG Agents with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCA-GENL", c: "$90" },
-        { s: 2, n: "Rapid Application Development with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCA-GENL", c: "$90" },
+        { s: 1, n: "Fundamentals of Deep Learning", p: "NVIDIA DLI · open-source version, about 6 hours", c: "Free" },
+        { s: 2, n: "Building RAG Agents with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCA-GENL", c: "Free" },
+        { s: 2, n: "Rapid Application Development with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCA-GENL", c: "Check course page" },
         { s: 3, n: "Building Agentic AI Applications with LLMs", p: "NVIDIA DLI · 8 hours · prepares for NCP-AAI", c: "$90" },
         { s: 3, n: "Evaluating RAG and Semantic Search Systems", p: "NVIDIA DLI · 3 hours · prepares for NCP-AAI", c: "$30" },
         { s: 0, n: "Fundamentals of Accelerated Computing with CUDA Python / Modern CUDA C/C++", p: "NVIDIA DLI · 8 hours each · GPU specialization", c: "$90 each" }
       ]
     },
     {
-      t: "Cloud and DevOps", color: "#0c8599", soft: "#e6f6f8",
+      t: "Cloud and DevOps", like: "For you if you like servers, automation and keeping systems running", start: { t: "OCI Foundations Associate", d: "Free Oracle course and free exam \u00b7 earn your first cloud certificate", u: "https://blogs.oracle.com/oracleuniversity/?p=881" }, pay: [ { t: "Junior DevOps job posts: PKR 40,000 to 80,000 a month", u: "https://pk.indeed.com/q-junior-devops-jobs.html", s: "Indeed" }, { t: "DevOps engineers at Systems Limited and Contour Software: about PKR 2,000,000 a year", u: "https://pk.indeed.com/career/devops-engineer/salaries", s: "Indeed" } ], color: "#0c8599", soft: "#e6f6f8",
       roles: [
         { r: "Associate DevOps Engineer", at: "Devsinc", d: "6 months to 1 year; CI/CD with GitHub Actions, Jenkins or GitLab CI; Terraform or CloudFormation; Git; basic AWS, Azure or GCP" },
         { r: "Trainee / Junior DevOps Engineer", at: "RIKSOF, Big Byte Insights", d: "Supporting CI/CD in hybrid AWS and GCP environments alongside senior engineers" },
@@ -318,7 +354,7 @@
       ]
     },
     {
-      t: "Cybersecurity", color: "#c92a2a", soft: "#fdecec",
+      t: "Cybersecurity", like: "For you if you like finding weaknesses and protecting systems", start: { t: "Introduction to Cybersecurity", d: "Free Cisco Networking Academy course \u00b7 self-paced", u: "https://www.netacad.com/" }, pay: [ { t: "Junior SOC analysts: about PKR 600,000 a year", u: "https://www.payscale.com/research/PK/Job=Junior_SOC_Analyst/Salary", s: "Payscale" } ], color: "#c92a2a", soft: "#fdecec",
       roles: [
         { r: "SOC Analyst L1", at: "CureMD, Alykas", d: "Monitoring alerts in SIEM, EDR and XDR tools; first response to phishing and malware incidents", certs: ["CEH", "ISC2 CC", "CompTIA Security+"] },
         { r: "Junior SOC Analyst", at: "Abacus Outsourcing", d: "Fresh graduates to 2 years; monitoring, threat identification and incident response", certs: ["CompTIA Security+", "CEH", "Cisco CyberOps Associate", "CySA+"] },
@@ -346,7 +382,7 @@
       ]
     },
     {
-      t: "Data and Software Engineering", color: "#2b8a3e", soft: "#eaf6ec",
+      t: "Data and Software Engineering", like: "For you if you like databases, SQL and organising information", start: { t: "Oracle AI Database Foundations Associate", d: "Free Oracle course and free exam", u: "https://mylearn.oracle.com/" }, pay: [ { t: "Data engineers average PKR 226,000 a month (all experience levels)", u: "https://pk.indeed.com/career/data-engineer/salaries", s: "Indeed" }, { t: "Data analysts average PKR 68,000 a month", u: "https://pk.indeed.com/career/data-analyst/salaries", s: "Indeed" } ], color: "#2b8a3e", soft: "#eaf6ec",
       roles: [
         { r: "Associate Software Engineer (Python)", at: "Devsinc", d: "Python, OOP, Django, Flask or FastAPI, REST APIs" },
         { r: "Data Engineer", at: "Devsinc", d: "Data pipelines on Databricks with Python, PySpark and SQL; AWS, Azure or GCP data services" },
@@ -377,7 +413,7 @@
       ]
     },
     {
-      t: "Mobile App Development", color: "#d9480f", soft: "#fff1e8",
+      t: "Mobile App Development", like: "For you if you like designing and building apps people use on their phones", start: { t: "Android Basics with Compose", d: "Free Google course \u00b7 build your first app", u: "https://developer.android.com/courses" }, pay: [ { t: "Flutter developer job posts: PKR 30,000 to 60,000 a month to start", u: "https://pk.indeed.com/cmp/Devsrank/salaries/Application-Developer", s: "Indeed" }, { t: "Entry-level Flutter developers: about PKR 470,000 a year", u: "https://www.payscale.com/research/PK/Job=Flutter_Developer/Salary/d25297e6/Entry-Level", s: "Payscale" } ], color: "#d9480f", soft: "#fff1e8",
       roles: [
         { r: "Junior Flutter Developer", at: "Burgeon, Thingtrax, Symufolk", d: "Cross-platform apps in Flutter and Dart; Burgeon asks for at least 1 year of mobile experience" },
         { r: "Junior Mobile App Developer (React Native / Flutter)", at: "Devronix Solutions", d: "Building and maintaining cross-platform apps with React Native and Flutter" },
@@ -405,7 +441,7 @@
       extra: "Google retired the Associate Android Developer exam, so no vendor exam covers Flutter or Android directly. Mobile job posts in Pakistan ask for experience building and launching apps, so a portfolio of published apps on Google Play or the App Store matters alongside these certificates."
     },
     {
-      t: "Full Stack Development", color: "#7048e8", soft: "#f1edff",
+      t: "Full Stack Development", like: "For you if you like building websites from the interface to the server", start: { t: "freeCodeCamp web development curriculum", d: "Free \u00b7 start with HTML and CSS in your browser", u: "https://www.freecodecamp.org/learn" }, pay: [ { t: "Junior developers average PKR 51,000 a month", u: "https://pk.indeed.com/career/junior-developer/salaries", s: "Indeed" }, { t: "Entry-level developers average PKR 97,000 a month", u: "https://pk.indeed.com/career/entry-level-developer/salaries", s: "Indeed" } ], color: "#7048e8", soft: "#f1edff",
       roles: [
         { r: "Associate Software Engineer (Open Stack)", at: "Devsinc", d: "Fresh graduates up to 6 months; OOP, data structures and algorithms, SQL and NoSQL databases" },
         { r: "MERN Stack Intern / Junior MERN Developer", at: "Cyngro, Instechsol", d: "MongoDB, Express.js, React and Node.js; final-year students and fresh graduates" },
@@ -441,12 +477,75 @@
     { s: "Advanced", m: "6 to 12 months", d: "One advanced credential, attempted alongside a portfolio project or a first job." }
   ];
 
+  const LINKS = {
+"AI Infrastructure and Operations Fundamentals": "https://academy.nvidia.com/en/course/ai-infrastructure-operations-fundamentals/",
+"AWS Certified AI Practitioner (AIF-C01)": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+"AWS Certified Cloud Practitioner (CLF-C02)": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+"AWS Certified Developer – Associate (DVA-C03)": "https://aws.amazon.com/certification/certified-developer-associate/",
+"AWS Certified Solutions Architect – Associate": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+"AWS Skill Builder developer learning path": "https://skillbuilder.aws/",
+"AWS Skill Builder, Microsoft Learn and Google Cloud Skills learning paths": "https://skillbuilder.aws/",
+"Accelerated Professional Training short courses": "https://skills.techdestination.com/",
+"Agentic AI Explained": "https://www.nvidia.com/en-us/training/online/",
+"Agentic AI Foundations Associate": "https://blogs.oracle.com/oracleuniversity/oracle-agentic-ai-foundations-training-certification-now-available",
+"Android Basics with Compose; Flutter codelabs": "https://developer.android.com/courses",
+"Azure AI Apps and Agents Developer Associate (AI-103)": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+"Azure AI Fundamentals (AI-901)": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+"Azure Databricks Data Engineer Associate (DP-750)": "https://learn.microsoft.com/credentials/certifications/implementing-data-engineering-solutions-using-azure-databricks/",
+"Azure Databricks data engineering learning path": "https://learn.microsoft.com/training/courses/dp-750t00",
+"Azure Fundamentals (AZ-900)": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+"Building Agentic AI Applications with LLMs": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-25+V1",
+"Building RAG Agents with LLMs": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-FX-15+V1",
+"Certified Associate in Project Management (CAPM)": "https://www.pmi.org/certifications/certified-associate-capm",
+"Certified Ethical Hacker (CEH)": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
+"Certified Kubernetes Administrator (CKA)": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+"Certified ScrumMaster (CSM)": "https://www.scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster",
+"Certified in Cybersecurity (CC)": "https://www.isc2.org/certifications/cc",
+"Cisco Certified Network Associate (CCNA)": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+"CompTIA Network+": "https://www.comptia.org/certifications/network",
+"CompTIA Security+": "https://www.comptia.org/certifications/security",
+"Databricks Certified Data Engineer Associate": "https://www.databricks.com/learn/certification/data-engineer-associate",
+"Evaluating RAG and Semantic Search Systems": "https://www.nvidia.com/en-us/training/online/",
+"Fundamentals of Accelerated Computing with CUDA Python / Modern CUDA C/C++": "https://courses.nvidia.com/courses/course-v1:DLI+C-AC-02+V1/about",
+"Fundamentals of Deep Learning": "https://www.nvidia.com/en-us/training/open-source/",
+"Google Associate Cloud Engineer": "https://cloud.google.com/learn/certification/cloud-engineer",
+"Google Professional Data Engineer": "https://cloud.google.com/learn/certification/data-engineer",
+"Google Professional Machine Learning Engineer": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+"HashiCorp Certified: Terraform Associate (004)": "https://developer.hashicorp.com/certifications/terraform-associate",
+"Kubernetes and Cloud Native Associate (KCNA)": "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",
+"Kubernetes and Cloud Native Security Associate (KCSA)": "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/",
+"Meta Android Developer Professional Certificate": "https://www.coursera.org/professional-certificates/meta-android-developer",
+"Meta Android and iOS Developer course series": "https://www.coursera.org/meta-professional-certificates",
+"Meta Back-End Developer Professional Certificate": "https://www.coursera.org/professional-certificates/meta-back-end-developer",
+"Meta Front-End Developer Professional Certificate": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
+"Meta Front-End and Back-End Developer course series": "https://www.coursera.org/meta-professional-certificates",
+"Meta iOS Developer Professional Certificate": "https://www.coursera.org/professional-certificates/meta-ios-developer",
+"MongoDB Certified Associate Developer": "https://learn.mongodb.com/pages/certification-program",
+"MongoDB Certified DBA Associate": "https://learn.mongodb.com/pages/certification-program",
+"MongoDB University developer learning path": "https://learn.mongodb.com/",
+"NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)": "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/",
+"NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+"NVIDIA-Certified Professional: Agentic AI (NCP-AAI)": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/",
+"OCI AI Foundations Associate": "https://mylearn.oracle.com/",
+"OCI Foundations Associate; OCI Architect Associate": "https://blogs.oracle.com/oracleuniversity/?p=881",
+"OCI Foundations and OCI Architect Associate learning paths": "https://blogs.oracle.com/oracleuniversity/?p=881",
+"Official exam preparation material": "https://www.netacad.com/",
+"Oracle AI Database Foundations Associate": "https://mylearn.oracle.com/",
+"Oracle AI Database Foundations learning path": "https://mylearn.oracle.com/",
+"Oracle Certified Professional: Java SE Developer": "https://education.oracle.com/",
+"Oracle Database SQL Certified Associate": "https://mylearn.oracle.com/ou/exam/oracle-database-sql-1z0-071/105037/110647/170369",
+"Professional Scrum Master I (PSM I)": "https://www.scrum.org/assessments/professional-scrum-master-i-certification",
+"Rapid Application Development with LLMs": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-09+V2",
+"freeCodeCamp full stack curriculum": "https://www.freecodecamp.org/learn"
+};
+  const jobs = c => 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(c) + '&location=Pakistan';
+  const lk = (n, cls) => LINKS[n] ? `<a class="${cls}" href="${LINKS[n]}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n);
   let tr = 0, st = 0;
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   $("tracks").innerHTML = tracks.map((t, i) =>
-    `<button class="track" type="button" data-i="${i}" style="--c:${t.color}"><div class="n">Track ${i + 1}</div><div class="t">${t.t}</div></button>`).join("");
+    `<button class="track" type="button" data-i="${i}" style="--c:${t.color}"><div class="n">Track ${i + 1}</div><div class="t">${t.t}</div><div class="like">${t.like}</div></button>`).join("");
   document.querySelectorAll(".track").forEach(b => b.onclick = () => { tr = +b.dataset.i; st = 0; renderTrack(); });
 
   function renderTrack() {
@@ -455,14 +554,16 @@
     document.documentElement.style.setProperty("--accent-soft", T.soft);
     document.querySelectorAll(".track").forEach((b, i) => b.classList.toggle("active", i === tr));
     $("roles").innerHTML = T.roles.map(x => `<div class="role"><div class="r">${esc(x.r)}</div><div class="at">${esc(x.at)}</div><div class="d">${esc(x.d)}</div>${x.certs && x.certs.length ? `<div class="asks">${x.certs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}</div>`).join("");
-    $("houses").innerHTML = T.houses.map(h => `<span class="house">${esc(h)}</span>`).join("");
+    $("houses").innerHTML = T.houses.map(h => `<a class="house" href="${jobs(h)}" target="_blank" rel="noopener">${esc(h)}</a>`).join("");
     $("courses").innerHTML = T.courses.map(x => `
       <div class="course">
         <div class="stg">${x.s ? "Stage " + x.s : "Optional"}</div>
-        <div><div class="cn">${esc(x.n)}</div><div class="cf">${esc(x.p)}</div></div>
+        <div><div class="cn">${lk(x.n, "ext")}</div><div class="cf">${esc(x.p)}</div></div>
         <div class="cc">${esc(x.c)}</div>
       </div>`).join("");
     $("extra").textContent = T.extra || "";
+    $("start").innerHTML = `<div><div class="sl">Start today</div><div class="st">${esc(T.start.t)}</div><div class="sd">${esc(T.start.d)}</div></div><a href="${T.start.u}" target="_blank" rel="noopener">Start now</a>`;
+    $("pay").innerHTML = T.pay.map(p => `<span><b>${esc(p.t)}</b><a href="${p.u}" target="_blank" rel="noopener">${esc(p.s)}</a></span>`).join("");
     renderStage();
   }
 
@@ -476,7 +577,7 @@
     $("intro").textContent = stages[st].d;
     $("certs").innerHTML = tracks[tr].stages[st].map(x => `
       <div class="cert">
-        <h3>${esc(x.n)}</h3>
+        <h3>${lk(x.n, "ext")}</h3>
         <div class="row"><span>${esc(x.p)}</span><span>&middot;</span><span class="cost">${esc(x.c)}</span>${x.td ? '<span class="td">TD</span>' : ""}</div>
         ${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
       </div>`).join("");
