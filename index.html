@@ -121,6 +121,45 @@
   .pay span { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.9rem; font-size: 0.88rem; }
   .pay b { color: var(--text); }
   .pay a { font-size: 0.78rem; margin-left: 0.3rem; }
+  .block.plain { border-top: 1px solid var(--line); box-shadow: none; }
+  .studied { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip { border: 1.5px solid var(--line); background: var(--bg); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .chip:hover { border-color: #3b5bdb; }
+  .chip.on { background: #1a1d23; border-color: #1a1d23; color: #fff; }
+  .track { display: block; text-decoration: none; }
+  .track:hover { text-decoration: none; }
+  .track.dim { opacity: 0.4; }
+  .track .match { display: inline-block; margin-top: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--c); }
+  .profile-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; background: var(--bg); border: 1.5px dashed #b9c1d6; border-radius: 16px; padding: 1.2rem 1.6rem; margin-bottom: 1.5rem; color: var(--text); }
+  .profile-card:hover { border-color: #3b5bdb; text-decoration: none; }
+  .profile-card .sl { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .profile-card .st { font-size: 1.1rem; font-weight: 600; }
+  .profile-card .sd { font-size: 0.88rem; color: var(--muted); }
+  .profile-card .go { font-weight: 600; color: #3b5bdb; white-space: nowrap; }
+  .back { display: inline-block; margin-bottom: 1rem; font-weight: 500; font-size: 0.92rem; }
+  .back::before { content: "\2190  "; }
+  .track-head { margin-bottom: 1.75rem; border-left: 5px solid var(--accent); padding-left: 1.1rem; }
+  .track-head .n { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .track-head h1 { margin: 0.2rem 0 0.3rem; font-size: 2rem; letter-spacing: -0.02em; }
+  .track-head p { margin: 0; color: var(--muted); max-width: 70rem; }
+  .gap-wrap { overflow-x: auto; }
+  table.gap { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+  table.gap th { text-align: left; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 0 1rem 0.6rem; }
+  table.gap td { padding: 0.85rem 1rem; vertical-align: top; border-top: 1px solid var(--line); line-height: 1.5; }
+  table.gap td:first-child { font-weight: 600; width: 20%; }
+  table.gap td:nth-child(2) { color: var(--muted); }
+  table.gap td:nth-child(3) { background: var(--accent-soft); font-weight: 500; }
+  table.gap td:nth-child(4) { font-weight: 500; color: var(--accent); }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .g { background: var(--soft); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+  .g h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+  .g ul { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; }
+  .g li { margin-bottom: 0.35rem; }
+  .proj { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem; }
+  .proj a { display: block; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; padding: 0.9rem 1.1rem; color: var(--text); background: var(--bg); }
+  .proj a:hover { text-decoration: none; border-color: var(--c); }
+  .proj .pt { font-size: 0.78rem; font-weight: 600; color: var(--c); }
+  .proj .pd { font-size: 0.92rem; }
   /* More information */
   .more { margin-top: 2rem; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 0 2rem; }
   .acc:last-child { border-bottom: 0; }
@@ -145,7 +184,8 @@
     .wrap { padding: 0 1.25rem; }
     header h1 { font-size: 1.75rem; }
     .tracks, .roles-grid { grid-template-columns: 1fr 1fr; }
-    .free-items { grid-template-columns: 1fr; }
+    .free-items, .guide-grid { grid-template-columns: 1fr; }
+    table.gap td:first-child { width: auto; }
     .block { padding: 1.25rem; }
     .step .txt { display: none; }
     .course { grid-template-columns: 1fr auto; }
@@ -173,38 +213,25 @@
 
 <div class="wrap" style="padding-top:2.5rem">
 
-<div class="label">Choose a track</div>
-<div class="tracks" id="tracks"></div>
+<!-- ================= HOME ================= -->
+<section id="view-home">
 
-<div class="start" id="start"></div>
-
-<div class="block">
-  <div class="bh"><span class="k">01</span><h2>Career roles in Pakistan</h2></div>
-  <p class="stage-intro">Entry-level roles from recent job posts. Certification tags show what the job post asked for.</p>
-  <div class="pay" id="pay"></div>
-  <div class="roles-grid" id="roles"></div>
-  <div class="houses-label">Pakistani companies hiring in this area</div>
-  <div class="houses" id="houses"></div>
-  <div class="small">Roles, requirements and certifications are taken from job posts by these companies on Indeed, Glassdoor, Bayt and company career pages in 2026. Click a company to see its current openings on LinkedIn.</div>
+<div class="block plain">
+  <div class="bh"><span class="k">Step 1</span><h2>Start from what you studied</h2></div>
+  <p class="stage-intro">Select the BS courses you did well in or enjoyed. The tracks that build on them are highlighted below.</p>
+  <div class="studied" id="studied"></div>
 </div>
 
-<div class="block">
-  <div class="bh"><span class="k">02</span><h2>Certifications</h2></div>
-  <div class="steps" id="steps"></div>
-  <p class="stage-intro" id="intro"></p>
-  <div class="certs" id="certs"></div>
-  <div class="optional" id="extra"></div>
-  <div class="legend"><span class="td">TD</span> on the Tech Destination reimbursement list (up to PKR 70,000 after passing)</div>
-  <div class="nav-btns">
-    <button class="btn" id="prev" type="button">Previous stage</button>
-    <button class="btn primary" id="next" type="button">Next stage</button>
-  </div>
+<div class="block plain">
+  <div class="bh"><span class="k">Step 2</span><h2>Choose a track</h2></div>
+  <p class="stage-intro">Each track opens on its own page: what you studied, what jobs ask for, and how to close the gap.</p>
+  <div class="tracks" id="tracks"></div>
 </div>
 
-<div class="block">
-  <div class="bh"><span class="k">03</span><h2>Courses</h2></div>
-  <div class="courses" id="courses"></div>
-</div>
+<a class="profile-card" href="#/profile">
+  <div><div class="sl">For every track</div><div class="st">Build your developer profile</div><div class="sd">GitHub, LinkedIn, portfolio, personal projects and volunteer projects</div></div>
+  <span class="go">Open guide</span>
+</a>
 
 <div class="more">
   <details class="acc">
@@ -275,6 +302,107 @@
   </details>
 </div>
 
+
+</section>
+
+<!-- ================= TRACK ================= -->
+<section id="view-track" hidden>
+<a class="back" href="#/">All tracks</a>
+<div class="track-head"><div class="n" id="t-num"></div><h1 id="t-title"></h1><p id="t-like"></p></div>
+
+<div class="block">
+  <div class="bh"><span class="k">01</span><h2>What you studied and what jobs ask for</h2></div>
+  <p class="stage-intro">Your BS courses gave you the concepts. Job posts ask for these concepts applied with industry tools. The last column shows how to close the gap.</p>
+  <div class="gap-wrap"><table class="gap"><thead><tr><th>You studied</th><th>Your current skills</th><th>Skills jobs ask for</th><th>Close the gap with</th></tr></thead><tbody id="gap"></tbody></table></div>
+</div>
+
+<div class="start" id="start"></div>
+
+<div class="block">
+  <div class="bh"><span class="k">02</span><h2>Certifications</h2></div>
+  <div class="steps" id="steps"></div>
+  <p class="stage-intro" id="intro"></p>
+  <div class="certs" id="certs"></div>
+  <div class="optional" id="extra"></div>
+  <div class="legend"><span class="td">TD</span> on the Tech Destination reimbursement list (up to PKR 70,000 after passing)</div>
+  <div class="nav-btns">
+    <button class="btn" id="prev" type="button">Previous stage</button>
+    <button class="btn primary" id="next" type="button">Next stage</button>
+  </div>
+</div>
+
+<div class="block">
+  <div class="bh"><span class="k">03</span><h2>Courses</h2></div>
+  <div class="courses" id="courses"></div>
+</div>
+
+<div class="block">
+  <div class="bh"><span class="k">04</span><h2>Where it leads: career roles in Pakistan</h2></div>
+  <p class="stage-intro">Entry-level roles from recent job posts. Certification tags show what the job post asked for.</p>
+  <div class="pay" id="pay"></div>
+  <div class="roles-grid" id="roles"></div>
+  <div class="houses-label">Pakistani companies hiring in this area</div>
+  <div class="houses" id="houses"></div>
+  <div class="small">Roles, requirements and certifications are taken from job posts by these companies on Indeed, Glassdoor, Bayt, Rozee and company career pages in 2026. Click a company to see its current openings on LinkedIn.</div>
+</div>
+
+<a class="profile-card" href="#/profile">
+  <div><div class="sl">Next</div><div class="st">Build your developer profile</div><div class="sd">Show employers what you can do with GitHub, LinkedIn and your own projects</div></div>
+  <span class="go">Open guide</span>
+</a>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section id="view-profile" hidden>
+<a class="back" href="#/">All tracks</a>
+<div class="track-head"><div class="n">For every track</div><h1>Build your developer profile</h1><p>Employers in Pakistan check your GitHub and LinkedIn before they read your CV. A certificate shows what you know; your profile shows what you can build.</p></div>
+
+<div class="block">
+  <div class="bh"><span class="k">01</span><h2>Your developer profile</h2></div>
+  <div class="guide-grid">
+    <div class="g"><h3>GitHub</h3><ul>
+      <li>Add a profile README: who you are, the track you are following, your skills</li>
+      <li>Pin 4 to 6 of your best repositories, including your FYP if your supervisor agrees</li>
+      <li>Give every repository a README: the problem, the tools used, screenshots and how to run it</li>
+      <li>Commit regularly; a steady activity graph shows consistency</li></ul></div>
+    <div class="g"><h3>LinkedIn</h3><ul>
+      <li>Write a headline with your target role, for example "Associate SQA Engineer | ISTQB CTFL"</li>
+      <li>List every certification with its credential link</li>
+      <li>Add your projects to the Featured section with links to GitHub or a live demo</li>
+      <li>Connect with JUW alumni and recruiters at the companies listed in your track</li></ul></div>
+    <div class="g"><h3>Portfolio and CV</h3><ul>
+      <li>Publish a one-page portfolio for free on GitHub Pages</li>
+      <li>Keep your CV to one page: projects and certifications first, then education</li>
+      <li>Put your GitHub, LinkedIn and portfolio links at the top of your CV</li>
+      <li>Update all three each time you finish a certification or project</li></ul></div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="bh"><span class="k">02</span><h2>Personal projects</h2></div>
+  <p class="stage-intro">One complete project in your track is worth more than many unfinished ones. Build it, deploy it, and write about it.</p>
+  <div class="proj" id="proj"></div>
+</div>
+
+<div class="block">
+  <div class="bh"><span class="k">03</span><h2>Volunteer projects</h2></div>
+  <div class="guide-grid">
+    <div class="g"><h3>Build for others</h3><ul>
+      <li>Websites or apps for NGOs, student societies and small local businesses</li>
+      <li>Tools for department events and exhibitions</li>
+      <li>Ask for a short recommendation on LinkedIn when you finish</li></ul></div>
+    <div class="g"><h3>Open source</h3><ul>
+      <li>Start with issues labelled "good first issue" on GitHub</li>
+      <li>Fix documentation, add tests or translate content</li>
+      <li>Join Hacktoberfest every October</li></ul></div>
+    <div class="g"><h3>Community</h3><ul>
+      <li>Join student developer clubs such as Google Developer Student Clubs</li>
+      <li>Take part in hackathons and coding competitions</li>
+      <li>Teach a peer session on what you learned; it shows communication skills</li></ul></div>
+  </div>
+</div>
+</section>
+
 <footer>Exam fees and programs change; confirm details on each vendor page before registering. <span id="visits" style="opacity:0.6"></span></footer>
 <script data-goatcounter="https://juwcs-roadmap.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <script>
@@ -287,7 +415,7 @@
 <script>
   const tracks = [
     {
-      t: "AI and Generative AI", like: "For you if you like models, data and building smart features", start: { t: "Agentic AI Explained", d: "Free NVIDIA course \u00b7 about 1 hour \u00b7 no coding needed", u: "https://www.nvidia.com/en-us/training/online/" }, pay: [ { t: "Machine learning engineers average PKR 158,000 a month (all experience levels)", u: "https://pk.indeed.com/career/machine-learning-engineer/salaries", s: "Indeed" } ], color: "#3b5bdb", soft: "#edf1ff",
+      id: "ai", t: "AI and Generative AI", gap: [["Artificial Intelligence", "Search, knowledge representation, introduction to machine learning", "LLM applications, retrieval-augmented generation (RAG), AI agents", "Agentic AI Explained, Building RAG Agents, then NCA-GENL"], ["Machine Learning / Neural Networks", "Regression, classification, backpropagation", "Training models in PyTorch, computer vision, model evaluation", "Fundamentals of Deep Learning; one computer vision project"], ["Probability and Statistics, Linear Algebra", "Distributions, hypothesis testing, matrices", "Exploratory data analysis and feature engineering on real datasets", "OCI AI Foundations; analyse a public dataset in a notebook"], ["Programming Fundamentals, OOP", "C++ or Java basics", "Python, backend APIs that serve model predictions, cloud deployment", "Build a small inference API in Python and deploy it"]], like: "For you if you like models, data and building smart features", start: { t: "Agentic AI Explained", d: "Free NVIDIA course \u00b7 about 1 hour \u00b7 no coding needed", u: "https://www.nvidia.com/en-us/training/online/" }, pay: [ { t: "Machine learning engineers average PKR 158,000 a month (all experience levels)", u: "https://pk.indeed.com/career/machine-learning-engineer/salaries", s: "Indeed" } ], color: "#3b5bdb", soft: "#edf1ff",
       roles: [
         { r: "Trainee / Associate ML Engineer", at: "Folio3, ImagineArt, Avanceon, HBL (Tech Trainee - AI)", d: "Python, PyTorch, CNNs and RNNs, computer vision, backend APIs for model inference, deployment on AWS, Azure or Google Cloud" },
         { r: "Associate AI Engineer", at: "CodeNinja, Contour Software", d: "Building AI features under mentorship of senior engineers" },
@@ -322,7 +450,7 @@
       ]
     },
     {
-      t: "Cloud and DevOps", like: "For you if you like servers, automation and keeping systems running", start: { t: "OCI Foundations Associate", d: "Free Oracle course and free exam \u00b7 earn your first cloud certificate", u: "https://blogs.oracle.com/oracleuniversity/?p=881" }, pay: [ { t: "Junior DevOps job posts: PKR 40,000 to 80,000 a month", u: "https://pk.indeed.com/q-junior-devops-jobs.html", s: "Indeed" }, { t: "DevOps engineers at Systems Limited and Contour Software: about PKR 2,000,000 a year", u: "https://pk.indeed.com/career/devops-engineer/salaries", s: "Indeed" } ], color: "#0c8599", soft: "#e6f6f8",
+      id: "cloud", t: "Cloud and DevOps", gap: [["Operating Systems", "Processes, memory, scheduling, file systems", "Linux administration and shell scripting", "Daily Linux practice; KCNA"], ["Computer Networks", "TCP/IP, OSI model, routing", "Cloud networking: virtual networks, load balancers, DNS", "AWS Cloud Practitioner, OCI Foundations"], ["Software Engineering", "SDLC, process models, documentation", "CI/CD with GitHub Actions or Jenkins, Git workflows, Terraform", "Automate one of your projects with GitHub Actions; Terraform Associate"], ["Parallel and Distributed Computing", "Concurrency, distributed systems concepts", "Containers and Kubernetes", "Docker on your projects, then KCNA and CKA"]], like: "For you if you like servers, automation and keeping systems running", start: { t: "OCI Foundations Associate", d: "Free Oracle course and free exam \u00b7 earn your first cloud certificate", u: "https://blogs.oracle.com/oracleuniversity/?p=881" }, pay: [ { t: "Junior DevOps job posts: PKR 40,000 to 80,000 a month", u: "https://pk.indeed.com/q-junior-devops-jobs.html", s: "Indeed" }, { t: "DevOps engineers at Systems Limited and Contour Software: about PKR 2,000,000 a year", u: "https://pk.indeed.com/career/devops-engineer/salaries", s: "Indeed" } ], color: "#0c8599", soft: "#e6f6f8",
       roles: [
         { r: "Associate DevOps Engineer", at: "Devsinc", d: "6 months to 1 year; CI/CD with GitHub Actions, Jenkins or GitLab CI; Terraform or CloudFormation; Git; basic AWS, Azure or GCP" },
         { r: "Trainee / Junior DevOps Engineer", at: "RIKSOF, Big Byte Insights", d: "Supporting CI/CD in hybrid AWS and GCP environments alongside senior engineers" },
@@ -354,7 +482,7 @@
       ]
     },
     {
-      t: "Cybersecurity", like: "For you if you like finding weaknesses and protecting systems", start: { t: "Introduction to Cybersecurity", d: "Free Cisco Networking Academy course \u00b7 self-paced", u: "https://www.netacad.com/" }, pay: [ { t: "Junior SOC analysts: about PKR 600,000 a year", u: "https://www.payscale.com/research/PK/Job=Junior_SOC_Analyst/Salary", s: "Payscale" } ], color: "#c92a2a", soft: "#fdecec",
+      id: "security", t: "Cybersecurity", gap: [["Information Security", "CIA triad, cryptography, access control", "Monitoring alerts in SIEM, EDR and XDR tools; incident response", "ISC2 CC, then CompTIA Security+"], ["Computer Networks", "Protocols, OSI model, addressing", "Packet analysis, firewalls, network defence", "CompTIA Network+ or CCNA; capture traffic with Wireshark"], ["Operating Systems", "OS internals, users and permissions", "Hardening Windows and Linux, reading system logs", "Build a home lab with a free SIEM such as Wazuh"]], like: "For you if you like finding weaknesses and protecting systems", start: { t: "Introduction to Cybersecurity", d: "Free Cisco Networking Academy course \u00b7 self-paced", u: "https://www.netacad.com/" }, pay: [ { t: "Junior SOC analysts: about PKR 600,000 a year", u: "https://www.payscale.com/research/PK/Job=Junior_SOC_Analyst/Salary", s: "Payscale" } ], color: "#c92a2a", soft: "#fdecec",
       roles: [
         { r: "SOC Analyst L1", at: "CureMD, Alykas", d: "Monitoring alerts in SIEM, EDR and XDR tools; first response to phishing and malware incidents", certs: ["CEH", "ISC2 CC", "CompTIA Security+"] },
         { r: "Junior SOC Analyst", at: "Abacus Outsourcing", d: "Fresh graduates to 2 years; monitoring, threat identification and incident response", certs: ["CompTIA Security+", "CEH", "Cisco CyberOps Associate", "CySA+"] },
@@ -382,7 +510,7 @@
       ]
     },
     {
-      t: "Data and Software Engineering", like: "For you if you like databases, SQL and organising information", start: { t: "Oracle AI Database Foundations Associate", d: "Free Oracle course and free exam", u: "https://mylearn.oracle.com/" }, pay: [ { t: "Data engineers average PKR 226,000 a month (all experience levels)", u: "https://pk.indeed.com/career/data-engineer/salaries", s: "Indeed" }, { t: "Data analysts average PKR 68,000 a month", u: "https://pk.indeed.com/career/data-analyst/salaries", s: "Indeed" } ], color: "#2b8a3e", soft: "#eaf6ec",
+      id: "data", t: "Data and Software Engineering", gap: [["Database Systems", "ER modelling, SQL, normalisation, transactions", "Advanced SQL, NoSQL databases, query tuning", "Oracle SQL Associate, MongoDB DBA Associate"], ["Data Structures and Algorithms", "Complexity, trees, hashing, sorting", "Coding interview problems; efficient data processing", "Regular problem-solving practice"], ["Software Engineering", "Requirements, UML, process models", "Agile and Scrum delivery with Jira", "PSM I"], ["Programming Fundamentals, OOP", "C++ or Java basics", "Python, PySpark and Databricks for data pipelines", "Databricks Data Engineer Associate; one ETL project"]], like: "For you if you like databases, SQL and organising information", start: { t: "Oracle AI Database Foundations Associate", d: "Free Oracle course and free exam", u: "https://mylearn.oracle.com/" }, pay: [ { t: "Data engineers average PKR 226,000 a month (all experience levels)", u: "https://pk.indeed.com/career/data-engineer/salaries", s: "Indeed" }, { t: "Data analysts average PKR 68,000 a month", u: "https://pk.indeed.com/career/data-analyst/salaries", s: "Indeed" } ], color: "#2b8a3e", soft: "#eaf6ec",
       roles: [
         { r: "Associate Software Engineer (Python)", at: "Devsinc", d: "Python, OOP, Django, Flask or FastAPI, REST APIs" },
         { r: "Data Engineer", at: "Devsinc", d: "Data pipelines on Databricks with Python, PySpark and SQL; AWS, Azure or GCP data services" },
@@ -413,7 +541,7 @@
       ]
     },
     {
-      t: "Mobile App Development", like: "For you if you like designing and building apps people use on their phones", start: { t: "Android Basics with Compose", d: "Free Google course \u00b7 build your first app", u: "https://developer.android.com/courses" }, pay: [ { t: "Flutter developer job posts: PKR 30,000 to 60,000 a month to start", u: "https://pk.indeed.com/cmp/Devsrank/salaries/Application-Developer", s: "Indeed" }, { t: "Entry-level Flutter developers: about PKR 470,000 a year", u: "https://www.payscale.com/research/PK/Job=Flutter_Developer/Salary/d25297e6/Entry-Level", s: "Payscale" } ], color: "#d9480f", soft: "#fff1e8",
+      id: "mobile", t: "Mobile App Development", gap: [["Mobile Application Development", "Android or Flutter basics, layouts, activities", "Published apps, state management, REST APIs", "Android Basics with Compose or Flutter codelabs; publish one app"], ["Object-Oriented Programming", "Classes, inheritance, polymorphism", "Kotlin or Dart in production code", "Meta Android Developer certificate"], ["Human-Computer Interaction", "Usability principles, prototyping", "Clean UI that follows platform design guidelines", "Redesign one of your apps; show before and after"], ["Database Systems", "SQL and relational design", "Firebase, local storage, connecting to backend APIs", "AWS Developer Associate"]], like: "For you if you like designing and building apps people use on their phones", start: { t: "Android Basics with Compose", d: "Free Google course \u00b7 build your first app", u: "https://developer.android.com/courses" }, pay: [ { t: "Flutter developer job posts: PKR 30,000 to 60,000 a month to start", u: "https://pk.indeed.com/cmp/Devsrank/salaries/Application-Developer", s: "Indeed" }, { t: "Entry-level Flutter developers: about PKR 470,000 a year", u: "https://www.payscale.com/research/PK/Job=Flutter_Developer/Salary/d25297e6/Entry-Level", s: "Payscale" } ], color: "#d9480f", soft: "#fff1e8",
       roles: [
         { r: "Junior Flutter Developer", at: "Burgeon, Thingtrax, Symufolk", d: "Cross-platform apps in Flutter and Dart; Burgeon asks for at least 1 year of mobile experience" },
         { r: "Junior Mobile App Developer (React Native / Flutter)", at: "Devronix Solutions", d: "Building and maintaining cross-platform apps with React Native and Flutter" },
@@ -441,7 +569,7 @@
       extra: "Google retired the Associate Android Developer exam, so no vendor exam covers Flutter or Android directly. Mobile job posts in Pakistan ask for experience building and launching apps, so a portfolio of published apps on Google Play or the App Store matters alongside these certificates."
     },
     {
-      t: "Full Stack Development", like: "For you if you like building websites from the interface to the server", start: { t: "freeCodeCamp web development curriculum", d: "Free \u00b7 start with HTML and CSS in your browser", u: "https://www.freecodecamp.org/learn" }, pay: [ { t: "Junior developers average PKR 51,000 a month", u: "https://pk.indeed.com/career/junior-developer/salaries", s: "Indeed" }, { t: "Entry-level developers average PKR 97,000 a month", u: "https://pk.indeed.com/career/entry-level-developer/salaries", s: "Indeed" } ], color: "#7048e8", soft: "#f1edff",
+      id: "fullstack", t: "Full Stack Development", gap: [["Web Engineering / Web Technologies", "HTML, CSS, JavaScript, server-side pages", "React, Node.js, Express, MongoDB (the MERN stack)", "Meta Front-End and Back-End certificates; freeCodeCamp"], ["Database Systems", "SQL and relational design", "SQL and NoSQL together in one application", "MongoDB Associate Developer"], ["Object-Oriented Programming, Data Structures", "OOP concepts, algorithms", "OOP and data structures questions in technical interviews", "Regular problem-solving practice"], ["Software Engineering", "SDLC, requirements, testing basics", "Git, code review, deployment to the cloud", "AWS Developer Associate; deploy one full app"]], like: "For you if you like building websites from the interface to the server", start: { t: "freeCodeCamp web development curriculum", d: "Free \u00b7 start with HTML and CSS in your browser", u: "https://www.freecodecamp.org/learn" }, pay: [ { t: "Junior developers average PKR 51,000 a month", u: "https://pk.indeed.com/career/junior-developer/salaries", s: "Indeed" }, { t: "Entry-level developers average PKR 97,000 a month", u: "https://pk.indeed.com/career/entry-level-developer/salaries", s: "Indeed" } ], color: "#7048e8", soft: "#f1edff",
       roles: [
         { r: "Associate Software Engineer (Open Stack)", at: "Devsinc", d: "Fresh graduates up to 6 months; OOP, data structures and algorithms, SQL and NoSQL databases" },
         { r: "MERN Stack Intern / Junior MERN Developer", at: "Cyngro, Instechsol", d: "MongoDB, Express.js, React and Node.js; final-year students and fresh graduates" },
@@ -467,6 +595,35 @@
         { s: 1, n: "freeCodeCamp full stack curriculum", p: "freeCodeCamp", c: "Free" },
         { s: 2, n: "MongoDB University developer learning path", p: "MongoDB", c: "Free" },
         { s: 2, n: "AWS Skill Builder developer learning path", p: "AWS", c: "Free" }
+      ]
+    },
+    {
+      id: "sqa", t: "Software Quality Assurance", gap: [["Software Engineering / Software Quality Engineering", "SDLC, testing levels, black-box and white-box testing", "STLC, test case design, bug reporting, regression testing", "ISTQB Foundation Level (CTFL)"], ["Database Systems", "SQL queries", "SQL to verify data behind the application", "Write SQL checks for one of your test projects"], ["Web Engineering / Web Technologies", "HTML, JavaScript, HTTP", "API testing with Postman; automation with Selenium or Playwright", "Test Automation University (free)"], ["Software Project Management", "Process models, planning", "Agile and Scrum teams, Jira, CI/CD exposure", "PSM I; run your tests in GitHub Actions"]], like: "For you if you like finding bugs and making sure software works", color: "#c2255c", soft: "#fdeef4",
+      start: { t: "Test Automation University", d: "Free courses on Selenium, Playwright and API testing, with certificates", u: "https://testautomationu.applitools.com/" },
+      pay: [ { t: "Associate SQA job posts: PKR 55,000 to 100,000 a month", u: "https://www.glassdoor.com/Job/lahore-sqa-engineer-jobs-SRCH_IL.0,6_IM1625_KO7,19.htm", s: "Glassdoor" } ],
+      roles: [
+        { r: "Associate SQA Engineer (Fresh)", at: "Dubizzle Labs, Clustox", d: "Manual web testing; working with developers to design test plans" },
+        { r: "Associate SQA Engineer", at: "Hul Hub", d: "0 to 6 months; testing web applications, basic SQL to verify data, SDLC and STLC" },
+        { r: "Associate SQA Engineer", at: "NexaQuanta", d: "Manual, regression and API testing with Postman; TestRail; Agile and Scrum" },
+        { r: "SQA Engineer", at: "Technosoft Solutions", d: "6 months to 1 year; exposure to CI/CD and Git", certs: ["ISTQB (nice to have)"] }
+      ],
+      houses: ["Dubizzle Labs", "Clustox", "NexaQuanta", "CureMD", "Contour Software", "10Pearls", "Technosoft Solutions", "AcclivousByte"],
+      stages: [
+        [
+          { n: "ISTQB Certified Tester Foundation Level (CTFL v4.0)", p: "ISTQB, via the Pakistan Software Testing Board", c: "$229 standard; check local fee", note: "Must be passed before any other ISTQB exam" }
+        ],
+        [
+          { n: "ISTQB Certified Tester AI Testing (CT-AI)", p: "ISTQB", c: "$199 standard", note: "Specialist exam; needs CTFL first" },
+          { n: "Professional Scrum Master I (PSM I)", p: "Scrum.org", c: "$200" }
+        ],
+        [
+          { n: "ISTQB Advanced Level Test Automation Engineering (CTAL-TAE)", p: "ISTQB", c: "$249 standard", note: "Advanced level; plan for it once you have testing experience" }
+        ]
+      ],
+      courses: [
+        { s: 1, n: "ISTQB Foundation Level syllabus", p: "ISTQB \u00b7 official free download", c: "Free" },
+        { s: 1, n: "Test Automation University", p: "Applitools \u00b7 Selenium, Playwright, Cypress, API testing", c: "Free" },
+        { s: 2, n: "TestGuild automation courses", p: "TestGuild \u00b7 Playwright, Selenium, API automation \u00b7 certificates", c: "Free" }
       ]
     }
   ];
@@ -536,7 +693,13 @@
 "Oracle Database SQL Certified Associate": "https://mylearn.oracle.com/ou/exam/oracle-database-sql-1z0-071/105037/110647/170369",
 "Professional Scrum Master I (PSM I)": "https://www.scrum.org/assessments/professional-scrum-master-i-certification",
 "Rapid Application Development with LLMs": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-09+V2",
-"freeCodeCamp full stack curriculum": "https://www.freecodecamp.org/learn"
+"freeCodeCamp full stack curriculum": "https://www.freecodecamp.org/learn",
+"ISTQB Certified Tester Foundation Level (CTFL v4.0)": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0",
+"ISTQB Foundation Level syllabus": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0",
+"ISTQB Certified Tester AI Testing (CT-AI)": "https://istqb.org/certifications/",
+"ISTQB Advanced Level Test Automation Engineering (CTAL-TAE)": "https://istqb.org/certifications/",
+"Test Automation University": "https://testautomationu.applitools.com/",
+"TestGuild automation courses": "https://testguild.com/training-courses/"
 };
   const jobs = c => 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(c) + '&location=Pakistan';
   const lk = (n, cls) => LINKS[n] ? `<a class="${cls}" href="${LINKS[n]}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n);
@@ -544,15 +707,57 @@
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-  $("tracks").innerHTML = tracks.map((t, i) =>
-    `<button class="track" type="button" data-i="${i}" style="--c:${t.color}"><div class="n">Track ${i + 1}</div><div class="t">${t.t}</div><div class="like">${t.like}</div></button>`).join("");
-  document.querySelectorAll(".track").forEach(b => b.onclick = () => { tr = +b.dataset.i; st = 0; renderTrack(); });
+  const STUDIED = [
+    ["Artificial Intelligence", ["ai"]],
+    ["Machine Learning / Neural Networks", ["ai"]],
+    ["Probability and Statistics", ["ai", "data"]],
+    ["Database Systems", ["data", "fullstack", "sqa"]],
+    ["Data Structures and Algorithms", ["data", "fullstack"]],
+    ["Operating Systems", ["cloud", "security"]],
+    ["Computer Networks", ["cloud", "security"]],
+    ["Information Security", ["security"]],
+    ["Parallel and Distributed Computing", ["cloud"]],
+    ["Software Engineering", ["sqa", "data", "cloud"]],
+    ["Software Quality Engineering", ["sqa"]],
+    ["Web Engineering", ["fullstack", "sqa"]],
+    ["Mobile Application Development", ["mobile"]],
+    ["Human-Computer Interaction", ["mobile", "fullstack"]]
+  ];
+  const PROJECTS = {
+    ai: "A chatbot that answers questions from your course notes using RAG",
+    cloud: "Deploy one of your web apps to the cloud with an automated CI/CD workflow",
+    security: "A home lab with a free SIEM, with a write-up of the attacks you detected",
+    data: "An ETL job that cleans a public Pakistani dataset and feeds a dashboard",
+    mobile: "A small utility app published on Google Play",
+    fullstack: "A MERN application with login, a database and a live demo link",
+    sqa: "An automated test suite and Postman API tests for a public demo website"
+  };
+  const picked = new Set();
+
+  function renderHome() {
+    $("studied").innerHTML = STUDIED.map(([c], i) => `<button class="chip${picked.has(i) ? " on" : ""}" type="button" data-i="${i}">${esc(c)}</button>`).join("");
+    document.querySelectorAll(".chip").forEach(b => b.onclick = () => { const i = +b.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i); renderHome(); });
+    const count = {};
+    picked.forEach(i => STUDIED[i][1].forEach(id => count[id] = (count[id] || 0) + 1));
+    $("tracks").innerHTML = tracks.map((t, i) => {
+      const m = count[t.id] || 0;
+      const dim = picked.size && !m ? " dim" : "";
+      return `<a class="track${dim}" href="#/track/${t.id}" style="--c:${t.color}"><div class="n">Track ${i + 1}</div><div class="t">${t.t}</div><div class="like">${t.like}</div>${m ? `<div class="match">Builds on ${m} of your courses</div>` : ""}</a>`;
+    }).join("");
+  }
+
+  function renderProfile() {
+    $("proj").innerHTML = tracks.map(t => `<a href="#/track/${t.id}" style="--c:${t.color}"><div class="pt">${esc(t.t)}</div><div class="pd">${esc(PROJECTS[t.id])}</div></a>`).join("");
+  }
 
   function renderTrack() {
     const T = tracks[tr];
     document.documentElement.style.setProperty("--accent", T.color);
     document.documentElement.style.setProperty("--accent-soft", T.soft);
-    document.querySelectorAll(".track").forEach((b, i) => b.classList.toggle("active", i === tr));
+    $("t-num").textContent = "Track " + (tr + 1);
+    $("t-title").textContent = T.t;
+    $("t-like").textContent = T.like;
+    $("gap").innerHTML = T.gap.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
     $("roles").innerHTML = T.roles.map(x => `<div class="role"><div class="r">${esc(x.r)}</div><div class="at">${esc(x.at)}</div><div class="d">${esc(x.d)}</div>${x.certs && x.certs.length ? `<div class="asks">${x.certs.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}</div>`).join("");
     $("houses").innerHTML = T.houses.map(h => `<a class="house" href="${jobs(h)}" target="_blank" rel="noopener">${esc(h)}</a>`).join("");
     $("courses").innerHTML = T.courses.map(x => `
@@ -587,7 +792,24 @@
 
   $("prev").onclick = () => { if (st > 0) { st--; renderStage(); } };
   $("next").onclick = () => { if (st < 2) { st++; renderStage(); } };
-  renderTrack();
+
+  function route() {
+    const h = location.hash;
+    const m = h.match(/^#\/track\/(\w+)/);
+    const view = m ? "track" : h === "#/profile" ? "profile" : "home";
+    ["home", "track", "profile"].forEach(v => $("view-" + v).hidden = v !== view);
+    if (view === "track") {
+      const i = tracks.findIndex(t => t.id === m[1]);
+      tr = i < 0 ? 0 : i; st = 0; renderTrack();
+    } else {
+      document.documentElement.style.setProperty("--accent", "#3b5bdb");
+      document.documentElement.style.setProperty("--accent-soft", "#edf1ff");
+      view === "home" ? renderHome() : renderProfile();
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
 </script>
 </body>
 </html>
